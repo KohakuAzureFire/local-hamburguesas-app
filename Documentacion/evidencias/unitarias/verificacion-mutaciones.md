@@ -1,6 +1,6 @@
 # Verificación: las pruebas sobre el código real detectan fallos
 
-Para comprobar que las pruebas sobre el código de la aplicación (entonces en `tests/codigo-real/`, hoy en `tests/hu-XX-*/codigo-real.test.js`) no pasan siempre, se alteró temporalmente una línea del código real de la aplicación, se ejecutó `npx vitest run tests/codigo-real` y se restauró el archivo con `git checkout`. Fecha: 2026-12-03, commit base `73f5abf` (mismo código de `public/` que `c2adf57`). Después de cada alteración, `git status public` quedó sin cambios.
+Para comprobar que las pruebas sobre el código de la aplicación (entonces en `tests/codigo-real/`, hoy en la sección «Código de la aplicación» de cada `tests/hu-XX-*.test.js`) no pasan siempre, se alteró temporalmente una línea del código real de la aplicación, se ejecutó `npx vitest run tests/codigo-real` y se restauró el archivo con `git checkout`. Fecha: 2026-12-03, commit base `73f5abf` (mismo código de `public/` que `c2adf57`). Después de cada alteración, `git status public` quedó sin cambios.
 
 | # | Archivo alterado | Cambio introducido | Resultado | Casos que fallaron |
 |---:|---|---|---|---|
@@ -14,3 +14,5 @@ Para comprobar que las pruebas sobre el código de la aplicación (entonces en `
 | 8 | `public/shared/db.js` | `registrarReposicion` guarda la modalidad de pago aunque no haya cobro | 1 FAIL · 47 PASS | CP-HU04-08 |
 
 En los 8 casos la prueba correspondiente falló y las demás siguieron pasando. Esto muestra que las pruebas dependen del comportamiento real de esas funciones.
+
+Después de unir los archivos por historia (commit `2fc0446`) se repitieron las alteraciones 1 y 4: fallaron CP-HU03-11 y CP-HU09-07, y CP-HU11-07, respectivamente, igual que antes.

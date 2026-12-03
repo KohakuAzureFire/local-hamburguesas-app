@@ -114,7 +114,7 @@ Como cajera, quiero registrar un pedido con los productos, cantidades y modalida
 
 ### Casos de prueba
 
-Pruebas de esta historia: [reglas replicadas](../tests/hu-01-registrar-pedido/reglas-replicadas.test.js)
+Archivo de pruebas: [`tests/hu-01-registrar-pedido.test.js`](../tests/hu-01-registrar-pedido.test.js)
 
 | ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo |
 |---|---|---|---|---|---|---|---|
@@ -172,7 +172,7 @@ Como cajera, quiero emitir la boleta o factura de un pedido ya registrado, valid
 
 ### Casos de prueba
 
-Pruebas de esta historia: [código de la aplicación](../tests/hu-02-emitir-comprobante/codigo-real.test.js) · [reglas replicadas](../tests/hu-02-emitir-comprobante/reglas-replicadas.test.js)
+Archivo de pruebas: [`tests/hu-02-emitir-comprobante.test.js`](../tests/hu-02-emitir-comprobante.test.js)
 
 | ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo |
 |---|---|---|---|---|---|---|---|
@@ -234,7 +234,7 @@ Como cajera, quiero consultar los pedidos del día y ver el estado general de ca
 
 ### Casos de prueba
 
-Pruebas de esta historia: [código de la aplicación](../tests/hu-03-consultar-pedidos/codigo-real.test.js) · [reglas replicadas](../tests/hu-03-consultar-pedidos/reglas-replicadas.test.js)
+Archivo de pruebas: [`tests/hu-03-consultar-pedidos.test.js`](../tests/hu-03-consultar-pedidos.test.js)
 
 | ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo |
 |---|---|---|---|---|---|---|---|
@@ -295,7 +295,7 @@ Como cajera, quiero registrar la reposición de uno o más productos de un pedid
 
 ### Casos de prueba
 
-Pruebas de esta historia: [código de la aplicación](../tests/hu-04-registrar-reposicion/codigo-real.test.js) · [reglas replicadas](../tests/hu-04-registrar-reposicion/reglas-replicadas.test.js)
+Archivo de pruebas: [`tests/hu-04-registrar-reposicion.test.js`](../tests/hu-04-registrar-reposicion.test.js)
 
 | ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo |
 |---|---|---|---|---|---|---|---|
@@ -351,7 +351,7 @@ Como cajera, quiero registrar la solicitud de devolución de uno o más producto
 
 ### Casos de prueba
 
-Pruebas de esta historia: [código de la aplicación](../tests/hu-05-solicitar-devolucion/codigo-real.test.js) · [reglas replicadas](../tests/hu-05-solicitar-devolucion/reglas-replicadas.test.js)
+Archivo de pruebas: [`tests/hu-05-solicitar-devolucion.test.js`](../tests/hu-05-solicitar-devolucion.test.js)
 
 | ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo |
 |---|---|---|---|---|---|---|---|
@@ -408,7 +408,7 @@ Como administrador, quiero ver las solicitudes de devolución pendientes y regis
 
 ### Casos de prueba
 
-Pruebas de esta historia: [código de la aplicación](../tests/hu-06-procesar-devolucion/codigo-real.test.js) · [reglas replicadas](../tests/hu-06-procesar-devolucion/reglas-replicadas.test.js)
+Archivo de pruebas: [`tests/hu-06-procesar-devolucion.test.js`](../tests/hu-06-procesar-devolucion.test.js)
 
 | ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo |
 |---|---|---|---|---|---|---|---|
@@ -464,7 +464,7 @@ Como área de cocina, quiero marcar cada producto del menú como disponible o no
 
 ### Casos de prueba
 
-Pruebas de esta historia: [código de la aplicación](../tests/hu-07-disponibilidad/codigo-real.test.js) · [reglas replicadas](../tests/hu-07-disponibilidad/reglas-replicadas.test.js)
+Archivo de pruebas: [`tests/hu-07-disponibilidad.test.js`](../tests/hu-07-disponibilidad.test.js)
 
 | ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo |
 |---|---|---|---|---|---|---|---|
@@ -512,7 +512,7 @@ Como área de cocina, quiero ver los pedidos en curso con sus productos y cantid
 
 ### Casos de prueba
 
-Pruebas de esta historia: [código de la aplicación](../tests/hu-08-pedidos-cocina/codigo-real.test.js) · [reglas replicadas](../tests/hu-08-pedidos-cocina/reglas-replicadas.test.js)
+Archivo de pruebas: [`tests/hu-08-pedidos-cocina.test.js`](../tests/hu-08-pedidos-cocina.test.js)
 
 | ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo |
 |---|---|---|---|---|---|---|---|
@@ -564,7 +564,7 @@ Como área de cocina, quiero actualizar el estado de cada producto dentro de un 
 
 ### Casos de prueba
 
-Pruebas de esta historia: [código de la aplicación](../tests/hu-09-estado-productos/codigo-real.test.js) · [reglas replicadas](../tests/hu-09-estado-productos/reglas-replicadas.test.js)
+Archivo de pruebas: [`tests/hu-09-estado-productos.test.js`](../tests/hu-09-estado-productos.test.js)
 
 | ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo |
 |---|---|---|---|---|---|---|---|
@@ -616,7 +616,7 @@ Como administrador, quiero crear y eliminar las cuentas de cajera y de cocina, p
 
 ### Casos de prueba
 
-Pruebas de esta historia: [código de la aplicación](../tests/hu-10-gestionar-usuarios/codigo-real.test.js) · [reglas replicadas](../tests/hu-10-gestionar-usuarios/reglas-replicadas.test.js)
+Archivo de pruebas: [`tests/hu-10-gestionar-usuarios.test.js`](../tests/hu-10-gestionar-usuarios.test.js)
 
 | ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo |
 |---|---|---|---|---|---|---|---|
@@ -674,7 +674,7 @@ Como administrador, quiero crear, modificar y eliminar los productos del menú, 
 
 ### Casos de prueba
 
-Pruebas de esta historia: [código de la aplicación](../tests/hu-11-gestionar-productos/codigo-real.test.js) · [reglas replicadas](../tests/hu-11-gestionar-productos/reglas-replicadas.test.js)
+Archivo de pruebas: [`tests/hu-11-gestionar-productos.test.js`](../tests/hu-11-gestionar-productos.test.js)
 
 | ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo |
 |---|---|---|---|---|---|---|---|
@@ -734,7 +734,7 @@ Como administrador, quiero consultar las ganancias del negocio en un rango de fe
 
 ### Casos de prueba
 
-Pruebas de esta historia: [código de la aplicación](../tests/hu-12-reportes/codigo-real.test.js) · [reglas replicadas](../tests/hu-12-reportes/reglas-replicadas.test.js)
+Archivo de pruebas: [`tests/hu-12-reportes.test.js`](../tests/hu-12-reportes.test.js)
 
 | ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo |
 |---|---|---|---|---|---|---|---|
@@ -785,7 +785,7 @@ Como usuario del sistema (administrador, cajera o cocina), quiero iniciar sesió
 
 ### Casos de prueba
 
-Pruebas de esta historia: [código de la aplicación](../tests/hu-13-iniciar-sesion/codigo-real.test.js) · [reglas replicadas](../tests/hu-13-iniciar-sesion/reglas-replicadas.test.js)
+Archivo de pruebas: [`tests/hu-13-iniciar-sesion.test.js`](../tests/hu-13-iniciar-sesion.test.js)
 
 | ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo |
 |---|---|---|---|---|---|---|---|
@@ -839,7 +839,7 @@ Como usuario del sistema (administrador, cajera o cocina), quiero cerrar mi sesi
 
 ### Casos de prueba
 
-Pruebas de esta historia: [código de la aplicación](../tests/hu-14-cerrar-sesion/codigo-real.test.js)
+Archivo de pruebas: [`tests/hu-14-cerrar-sesion.test.js`](../tests/hu-14-cerrar-sesion.test.js)
 
 | ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo |
 |---|---|---|---|---|---|---|---|
@@ -884,7 +884,7 @@ Como administrador, quiero recuperar el acceso a mi cuenta cuando olvide mi cont
 
 ### Casos de prueba
 
-Pruebas de esta historia: [reglas replicadas](../tests/hu-15-recuperar-password/reglas-replicadas.test.js)
+Archivo de pruebas: [`tests/hu-15-recuperar-password.test.js`](../tests/hu-15-recuperar-password.test.js)
 
 | ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo |
 |---|---|---|---|---|---|---|---|
