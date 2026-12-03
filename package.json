@@ -20,6 +20,7 @@
   },
   "homepage": "https://github.com/KohakuAzureFire/local-hamburguesas-app#readme",
   "devDependencies": {
+    "@vitest/ui": "^5.1.2",
     "vitest": "^5.1.2"
   }
 }
