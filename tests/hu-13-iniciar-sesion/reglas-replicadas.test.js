@@ -24,7 +24,7 @@ describe('HU-13 Iniciar sesión · reglas replicadas', () => {
     expect(normalizarIdentificador('abc').valido).toBe(false);
   });
 
-  it('CP-HU13-04 · CA04 y CA05 · Usan un mensaje genérico', () => {
+  it('CP-HU13-04 · CA04 y CA05 · Usa un mensaje genérico', () => {
     expect(mensajeErrorLogin()).toBe('Credenciales inválidas.');
   });
 

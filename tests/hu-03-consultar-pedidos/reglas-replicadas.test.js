@@ -37,7 +37,7 @@ describe('HU-03 Consultar pedidos · reglas replicadas', () => {
     expect(calcularEstadoPedido([{ estado: 'Listo' }, { estado: 'Listo' }])).toBe('Listo');
   });
 
-  it('CP-HU03-05 · CA06 y CA08 · Solo permiten entregar un pedido listo', () => {
+  it('CP-HU03-05 · CA06 y CA08 · Solo permite entregar un pedido listo', () => {
     expect(puedeConfirmarEntrega({ estadoGeneral: 'Listo' })).toBe(true);
     expect(puedeConfirmarEntrega({ estadoGeneral: 'En preparación' })).toBe(false);
   });

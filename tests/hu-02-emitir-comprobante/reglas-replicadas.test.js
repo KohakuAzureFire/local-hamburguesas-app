@@ -26,7 +26,7 @@ describe('HU-02 Emitir comprobante de pago · reglas replicadas', () => {
     expect(validarEmision({ total: 15, tipoComprobante: 'Boleta', tipoBoleta: 'con-dni', dni: '12345678', nombre: 'Ana' }).valido).toBe(true);
   });
 
-  it('CP-HU02-03 · CA05 y CA06 · Aplican el límite exacto de S/ 700', () => {
+  it('CP-HU02-03 · CA05 y CA06 · Aplica el límite exacto de S/ 700', () => {
     expect(puedeEmitirBoletaSimple(700)).toBe(true);
     expect(puedeEmitirBoletaSimple(700.01)).toBe(false);
   });
