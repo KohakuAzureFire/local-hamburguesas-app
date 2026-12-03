@@ -33,14 +33,24 @@ npm install
 
 ## Ejecutar las pruebas
 
-Todos los comandos se ejecutan desde la raíz del repositorio. La opción `-t` filtra por el texto del título de cada prueba (`CP-HUxx-yy · CAzz · …`) y `--reporter=verbose` muestra el nombre de cada caso ejecutado.
+Todos los comandos se ejecutan desde la raíz del repositorio. Lo más común es ir de lo general a lo particular dentro de una historia, por ejemplo HU-01:
+
+```powershell
+npx vitest run tests/hu-01-registrar-pedido.test.js
+npx vitest run tests/hu-01-registrar-pedido.test.js -t "CA03"
+npx vitest run tests/hu-01-registrar-pedido.test.js -t "CP-HU01-03"
+```
+
+El primero ejecuta toda la historia (`8 passed`); el segundo, solo las pruebas del criterio CA03, y el tercero, solo el caso CP-HU01-03 (ambos `1 passed | 7 skipped`). Para otra historia se cambia el nombre del archivo, que siempre es `tests/hu-XX-*.test.js`.
+
+La opción `-t` filtra por el texto del título de cada prueba (`CP-HUxx-yy · CAzz · …`) y `--reporter=verbose` muestra el nombre de cada caso ejecutado.
 
 | Qué ejecutar | Comando | Resultado de referencia |
 |---|---|---|
 | Todas las pruebas | `npx vitest run` | `Test Files 15 passed (15)` · `Tests 122 passed (122)` |
-| Una historia | `npx vitest run tests/hu-11-gestionar-productos.test.js` | `10 passed` |
+| Una historia | `npx vitest run tests/hu-01-registrar-pedido.test.js` | `8 passed` |
 | Un criterio de una historia | `npx vitest run tests/hu-01-registrar-pedido.test.js -t "CA03"` | `1 passed \| 7 skipped` |
-| Un caso por su ID | `npx vitest run -t "CP-HU11-07"` | `1 passed \| 121 skipped` |
+| Un caso por su ID | `npx vitest run tests/hu-01-registrar-pedido.test.js -t "CP-HU01-03"` | `1 passed \| 7 skipped` |
 | Una sección en todas las historias | `npx vitest run -t "Código de la aplicación"` o `-t "Reglas replicadas"` | 48 o 74 casos |
 | Con el nombre de cada caso | Agregar `--reporter=verbose` a cualquier comando | Una línea `✓` por caso |
 
