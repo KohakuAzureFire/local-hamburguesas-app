@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Esta guía explica cómo instalar, ejecutar e interpretar las 122 pruebas unitarias automatizadas de las 15 historias de usuario (HU), y cómo agregar casos nuevos. Los resultados están en el [informe de pruebas](CASOS_DE_PRUEBA_CA_15_HU.md) y el detalle técnico en el [anexo de auditoría](ANEXO_AUDITORIA_PRUEBAS.md).
+Esta guía explica cómo instalar, ejecutar e interpretar las 101 pruebas unitarias automatizadas de las 15 historias de usuario (HU), y cómo agregar casos nuevos. Los resultados están en el [informe de pruebas](CASOS_DE_PRUEBA_CA_15_HU.md) y el detalle técnico en el [anexo de auditoría](ANEXO_AUDITORIA_PRUEBAS.md).
 
 ## Requisitos
 
@@ -41,17 +41,17 @@ npx vitest run hu-01 -t CA03
 npx vitest run -t CP-HU01-03
 ```
 
-El primero ejecuta toda la historia (`8 passed`); el segundo, solo las pruebas del criterio CA03 (`1 passed | 7 skipped`), y el tercero, solo el caso CP-HU01-03 (`1 passed | 121 skipped`), que no necesita el archivo porque cada ID es único. Para otra historia se cambia el número: `hu-02`, `hu-11`…
+El primero ejecuta toda la historia (`8 passed`); el segundo, solo las pruebas del criterio CA03 (`1 passed | 7 skipped`), y el tercero, solo el caso CP-HU01-03 (`1 passed | 100 skipped`), que no necesita el archivo porque cada ID es único. Para otra historia se cambia el número: `hu-02`, `hu-11`…
 
 La opción `-t` filtra por el texto del título de cada prueba (`CP-HUxx-yy · CAzz · …`). Las comillas solo hacen falta si el texto tiene espacios. `--reporter=verbose` muestra el nombre de cada caso ejecutado.
 
 | Qué ejecutar | Comando | Resultado de referencia |
 |---|---|---|
-| Todas las pruebas | `npx vitest run` | `Test Files 15 passed (15)` · `Tests 122 passed (122)` |
+| Todas las pruebas | `npx vitest run` | `Test Files 15 passed (15)` · `Tests 101 passed (101)` |
 | Una historia | `npx vitest run hu-01` | `8 passed` |
 | Un criterio de una historia | `npx vitest run hu-01 -t CA03` | `1 passed \| 7 skipped` |
-| Un caso por su ID | `npx vitest run -t CP-HU01-03` | `1 passed \| 121 skipped` |
-| Una sección en todas las historias | `npx vitest run -t "Código de la aplicación"` o `-t "Reglas replicadas"` | 48 o 74 casos |
+| Un caso por su ID | `npx vitest run -t CP-HU01-03` | `1 passed \| 100 skipped` |
+| Una sección en todas las historias | `npx vitest run -t "Código de la aplicación"` o `-t "Reglas replicadas"` | 48 o 53 casos |
 | Con el nombre de cada caso | Agregar `--reporter=verbose` a cualquier comando | Una línea `✓` por caso |
 
 Ejemplo con detalle, para un criterio que comparte prueba con otro:
@@ -64,7 +64,7 @@ Muestra `✓ … Reglas replicadas > CP-HU02-03 · CA05 y CA06 · Aplica el lím
 
 **Cuidados al filtrar por criterio:**
 
-- Sin la historia, `-t CA03` ejecuta el CA03 de **todas** las historias (17 casos), no el de una sola.
+- Sin la historia, `-t CA03` ejecuta el CA03 de **todas** las historias (11 casos), no el de una sola.
 - La historia y el criterio se escriben con dos dígitos: `hu-01` y `CA03`. Con `hu-1` se ejecutan hu-10 a hu-15 (6 archivos), y `CA3` no coincide con ningún título.
 - Si un criterio no tiene prueba unitaria, todas salen `skipped` y ninguna `passed`. Coincide con el informe: ese criterio depende de la interfaz o de una integración.
 
@@ -273,7 +273,7 @@ La página publicada en Netlify (https://local-burguer.netlify.app) se genera de
 
 | Archivo o carpeta | Para qué sirve |
 |---|---|
-| `tests/hu-XX-*.test.js` | Un archivo por historia de usuario (15), con hasta dos secciones: «Código de la aplicación» (48 casos en total), que importa `public/shared/utils.js`, `db.js` y `auth.js`, y «Reglas replicadas» (74 casos), que importa los módulos `*-rules.js` que la página no usa. |
+| `tests/hu-XX-*.test.js` | Un archivo por historia de usuario (15), con hasta dos secciones: «Código de la aplicación» (48 casos en total), que importa `public/shared/utils.js`, `db.js` y `auth.js`, y «Reglas replicadas» (53 casos), que importa los módulos `*-rules.js` que la página no usa. |
 | `tests/soporte/` y `vitest.config.js` | Firebase en memoria y sustitutos de `sessionStorage` y `window.location`, usados solo por las pruebas. |
 | `Documentacion/` | Este documento, el informe `CASOS_DE_PRUEBA_CA_15_HU.md`, el `ANEXO_AUDITORIA_PRUEBAS.md` y la carpeta `evidencias/`. |
 | `package.json` y `package-lock.json` | Declaran Vitest para instalarlo con npm. |

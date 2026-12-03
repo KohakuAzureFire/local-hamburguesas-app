@@ -14,7 +14,7 @@ Respaldo técnico de [`CASOS_DE_PRUEBA_CA_15_HU.md`](CASOS_DE_PRUEBA_CA_15_HU.md
 | Reporte JSON | [`evidencias/unitarias/vitest-resultados.json`](evidencias/unitarias/vitest-resultados.json) |
 | Verificación de que las pruebas detectan fallos | [`evidencias/unitarias/verificacion-mutaciones.md`](evidencias/unitarias/verificacion-mutaciones.md) |
 
-Cada fila con estado PASS del informe corresponde a un caso con estado `passed` en el reporte JSON (122 de 122, comprobado por ID).
+Cada fila con estado PASS del informe corresponde a un caso con estado `passed` en el reporte JSON (101 de 101, comprobado por ID, título y sección).
 
 ## Cómo se prueba el código de la aplicación
 
@@ -22,7 +22,7 @@ Las páginas importan Firebase desde la CDN de Google. Durante las pruebas, `vit
 
 ## Reglas replicadas y código original
 
-Los casos de la sección «Reglas replicadas» importan `public/shared/*-rules.js`. La aplicación publicada no importa esos módulos: cada pantalla aplica su propia versión. Los 74 casos conservados se compararon manualmente con el código de `main` y se comportan igual.
+Los casos de la sección «Reglas replicadas» importan `public/shared/*-rules.js`. La aplicación publicada no importa esos módulos: cada pantalla aplica su propia versión. Los 53 casos conservados se compararon manualmente con el código de `main`, se comportan igual y no repiten una prueba sobre el código real.
 
 | Historia | Código original de la regla en la aplicación |
 |---|---|
@@ -32,14 +32,10 @@ Los casos de la sección «Reglas replicadas» importan `public/shared/*-rules.j
 | HU-04 | `public/cajera/consultar-pedidos.js` (modal de reposición) y `public/shared/db.js` (`registrarReposicion`) |
 | HU-05 | `public/cajera/consultar-pedidos.js` (modal de devolución) y `public/shared/db.js` (`solicitarDevolucion`) |
 | HU-06 | `public/admin/devoluciones.js`, `public/admin/nota-credito.js` y `public/shared/db.js` (`procesarDevolucion`) |
-| HU-07 | `public/cocina/disponibilidad.js` y `public/shared/db.js` (`updateProductoDisponibilidad`) |
-| HU-08 | `public/shared/db.js` (`onPedidosCocina`) y `public/cocina/pedidos.js` |
 | HU-09 | `public/cocina/pedidos.js` y `public/shared/db.js` (`updatePedidoProductos`) |
 | HU-10 | `public/admin/usuarios.js` y `public/shared/db.js` (`crearCuentaOperativa`, `eliminarCuentaOperativa`) |
-| HU-11 | `public/shared/db.js` (`crearProducto`, `actualizarProducto`, `eliminarProducto`), `public/shared/utils.js` (`normalizarTipo`) y `public/admin/productos.js` |
 | HU-12 | `public/admin/reportes.js` |
 | HU-13 | `public/shared/auth.js` (`login`, `requireAuth`) y `public/login/login.js` |
-| HU-14 | Es el mismo código: `public/shared/auth.js` (`logout`). |
 | HU-15 | `public/login/login.js` |
 
 ## Casos sobre el código de la aplicación por CA
@@ -92,9 +88,11 @@ Los casos de la sección «Reglas replicadas» importan `public/shared/*-rules.j
 | HU-13 | CA08 | CP-HU13-15 |
 | HU-14 | CA02 | CP-HU14-03 |
 
-Algunos criterios se cubren con un caso de otra historia porque la regla es compartida: HU-04/CA08 con CP-HU08-02 y CP-HU08-05, HU-04/CA11 con CP-HU03-08, HU-05/CA02 con CP-HU04-03 y CP-HU04-04, HU-09/CA06 con CP-HU03-04 y CP-HU03-11.
+Algunos criterios se cubren con un caso de otra historia porque la regla es compartida: HU-03/CA12 con CP-HU04-10 y CP-HU05-09, HU-04/CA08 con CP-HU08-05 y CP-HU08-06, HU-04/CA11 con CP-HU03-08, HU-05/CA02 con CP-HU04-03 y CP-HU04-04, HU-09/CA06 con CP-HU03-11.
 
 ## Casos eliminados
+
+### Casos eliminados por diferir de la aplicación
 
 Los siguientes casos sobre módulos de reglas se eliminaron el 2026-12-03 porque su resultado esperado no coincidía con el código de `main` (commit `4ca2a77`), verificado archivo por archivo. Se conserva la diferencia como registro.
 
@@ -116,6 +114,49 @@ Los siguientes casos sobre módulos de reglas se eliminaron el 2026-12-03 porque
 | D-14 | CP-HU15-02 | No ofrece recuperación a `cajera01@burger.local`. | Muestra «¿Olvidaste tu contraseña?» con cualquier identificador que contenga `@`, incluido `@burger.local`. | `public/login/login.js` |
 
 Casos afectados en el informe: en HU-13, CP-HU13-07 y CP-HU13-08 probaban un token de sesión inexistente en `main`, por lo que la sesión única (HU-13/CA09) no está implementada. En HU-14, CP-HU14-01 y CP-HU14-02 usaban el mismo token; confirmar HU-14/CA04 y CA05 requiere una prueba en el navegador.
+
+### Casos eliminados por repetir una prueba sobre el código real
+
+El 2026-12-03 se quitaron 20 casos de reglas replicadas porque verificaban el mismo comportamiento que un caso que ejecuta el código real de la aplicación. La copia no aportaba evidencia adicional. Los criterios siguen cubiertos por el caso indicado.
+
+| Caso eliminado | CA | Qué verificaba | Lo verifica sobre el código real |
+|---|---|---|---|
+| CP-HU03-03 | CA03 | Distingue pedidos del día actual | CP-HU03-12 |
+| CP-HU03-04 | CA05 | Calcula los estados generales | CP-HU03-11 |
+| CP-HU06-04 | CA10 | Impide reprocesar una devolución | CP-HU06-10 |
+| CP-HU06-05 | CA11 | Clasifica devolución total con código 06 | CP-HU06-08 |
+| CP-HU06-06 | CA11 | Clasifica devolución parcial con código 07 | CP-HU06-09 |
+| CP-HU07-01 | CA02 | Alterna de disponible a no disponible | CP-HU07-03 |
+| CP-HU08-01 | CA01 | Muestra pendientes, en preparación y listos, no entregados | CP-HU08-04 |
+| CP-HU08-02 | CA03 | Prioriza en preparación, reposición y pendiente | CP-HU08-05 y CP-HU08-06 |
+| CP-HU10-01 | CA01 | Permite como máximo una cuenta por rol | CP-HU10-08 |
+| CP-HU10-02 | CA03 | Acepta usuarios de 4 a 20 caracteres alfanuméricos | CP-HU10-09 |
+| CP-HU10-03 | CA03 | Rechaza longitud, espacios y caracteres especiales | CP-HU10-09 |
+| CP-HU10-04 | CA03 | Exige contraseña mínima de seis caracteres | CP-HU10-10 |
+| CP-HU10-05 | CA05 | Genera el correo corporativo | CP-HU10-12 |
+| CP-HU11-01 | CA01 | Acepta nombre, precio positivo y tipo permitido | CP-HU11-06 y CP-HU11-07 |
+| CP-HU11-04 | CA04 | Permite editar el mismo producto | CP-HU11-09 |
+| CP-HU13-01 | CA02 | Conserva el correo válido del administrador | CP-HU13-09 |
+| CP-HU13-02 | CA03 | Normaliza usuario operativo al dominio corporativo | CP-HU13-10 |
+| CP-HU13-03 | CA04 | Rechaza identificador vacío o inválido | CP-HU13-11 |
+| CP-HU13-04 | CA04 y CA05 | Usa un mensaje genérico | CP-HU13-11 y CP-HU13-12 |
+| CP-HU13-05 | CA06 | Redirige cada rol a su pantalla | CP-HU13-13 |
+
+### Caso eliminado por no poder fallar
+
+| Caso eliminado | CA | Motivo | Cobertura actual |
+|---|---|---|---|
+| CP-HU03-09 | CA12 | Conserva el estado entregado al mostrar una incidencia: la función probada nunca modifica el pedido, por lo que la comprobación no podía fallar. | HU-03/CA12 se verifica sobre el código real con CP-HU04-10 y CP-HU05-09, que comprueban que el pedido sigue Entregado tras una incidencia. |
+
+### Casos reforzados
+
+| Caso | Antes | Ahora |
+|---|---|---|
+| CP-HU09-03 | El título prometía impedir saltos y retrocesos, pero solo comprobaba que un producto Listo no avanza. | Comprueba Pendiente → En preparación → Listo y que Listo no avanza. Falla si un producto con preparación salta a Listo. |
+| CP-HU03-02 | No probaba el caso «sin coincidencias» del criterio. | Agrega una búsqueda sin resultados que debe devolver una lista vacía. |
+| CP-HU01-08 | Una sola modalidad. | Dos modalidades declaradas (Yape y Transferencia). |
+| CP-HU15-01 | Solo el caso permitido. | Agrega el caso negado: `cajera01` no recibe la opción, igual que en `public/login/login.js`. |
+
 
 ## Diferencias entre la documentación y el código
 

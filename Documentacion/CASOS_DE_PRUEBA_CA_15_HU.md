@@ -10,7 +10,7 @@ Verificar los criterios de aceptación (CA) de las 15 historias de usuario de Bu
 - **Tipo de prueba:** unitaria, con Vitest 5.1.2. Se diseñaron además 2 casos de interfaz (Playwright) que todavía no se ejecutan.
 - **Unidades probadas:**
   - **Código de la aplicación (48 casos):** funciones de `public/shared/utils.js`, `db.js` y `auth.js`, las mismas que usa la página publicada. Firebase se reemplaza por una base de datos en memoria para no tocar datos reales.
-  - **Reglas replicadas (74 casos):** funciones de `public/shared/*-rules.js` que reproducen reglas escritas dentro de las pantallas. La página no usa estos módulos; se conservaron solo los casos que se comportan igual que la aplicación.
+  - **Reglas replicadas (53 casos):** funciones de `public/shared/*-rules.js` que reproducen reglas escritas dentro de las pantallas. La página no usa estos módulos; se conservaron solo los casos que se comportan igual que la aplicación y que no repiten una prueba sobre el código real.
 - **Entorno:** ejecución local en Node.js, rama `pruebas-unitarias`. La aplicación publicada (https://local-burguer.netlify.app) no se modificó.
 - **Evidencia:** [`evidencias/unitarias/ejecucion.md`](evidencias/unitarias/ejecucion.md), con el log y el reporte JSON de Vitest.
 - **Limitaciones:** no se probaron la pantalla, Firebase real ni RENIEC/SUNAT. El detalle técnico está en el [anexo de auditoría](ANEXO_AUDITORIA_PRUEBAS.md).
@@ -19,9 +19,9 @@ Verificar los criterios de aceptación (CA) de las 15 historias de usuario de Bu
 
 | Indicador | Valor |
 |---|---:|
-| Casos diseñados | 124 |
-| Casos ejecutados | 122 |
-| Casos aprobados (PASS) | 122 |
+| Casos diseñados | 103 |
+| Casos ejecutados | 101 |
+| Casos aprobados (PASS) | 101 |
 | Casos fallidos (FAIL) | 0 |
 | Casos no ejecutados | 2 (interfaz) |
 | CA que requieren prueba de interfaz o integración | 115 de 153 |
@@ -29,7 +29,7 @@ Verificar los criterios de aceptación (CA) de las 15 historias de usuario de Bu
 ### Cumplimiento funcional
 
 ```text
-Cumplimiento funcional (%) = casos PASS / casos ejecutados × 100 = 122 / 122 × 100 = 100 %
+Cumplimiento funcional (%) = casos PASS / casos ejecutados × 100 = 101 / 101 × 100 = 100 %
 ```
 
 Los 2 casos no ejecutados no se cuentan como aprobados.
@@ -37,10 +37,10 @@ Los 2 casos no ejecutados no se cuentan como aprobados.
 ### Cobertura de criterios de aceptación
 
 ```text
-Cobertura de CA (%) = CA con al menos una prueba unitaria / total de CA × 100 = 87 / 153 × 100 = 56,9 %
+Cobertura de CA (%) = CA con al menos una prueba unitaria / total de CA × 100 = 86 / 153 × 100 = 56,2 %
 ```
 
-De esos 87 CA, 45 (29,4 %) tienen al menos una prueba sobre el código de la aplicación.
+De esos 86 CA, 45 (29,4 %) tienen al menos una prueba sobre el código de la aplicación.
 
 **Tipo de verificación de cada CA** (columna de las tablas de criterios):
 
@@ -50,7 +50,7 @@ De esos 87 CA, 45 (29,4 %) tienen al menos una prueba sobre el código de la apl
 
 ### Estado final
 
-**EN EJECUCIÓN.** Los 122 casos ejecutados pasaron, pero 66 CA todavía no tienen prueba unitaria, 74 casos prueban reglas replicadas en lugar del código de la aplicación y faltan las pruebas de interfaz.
+**EN EJECUCIÓN.** Los 101 casos ejecutados pasaron, pero 67 CA todavía no tienen prueba unitaria, 53 casos prueban reglas replicadas en lugar del código de la aplicación y faltan las pruebas de interfaz.
 
 ### Resultados por historia
 
@@ -58,20 +58,20 @@ De esos 87 CA, 45 (29,4 %) tienen al menos una prueba sobre el código de la apl
 |---|---:|---:|---:|---:|---:|---:|---:|
 | HU-01 · Registrar pedido | 8 | 8 | 8 | 0 | 0 | 10 | 8 |
 | HU-02 · Emitir comprobante de pago | 11 | 11 | 11 | 0 | 0 | 14 | 8 |
-| HU-03 · Consultar pedidos | 14 | 13 | 13 | 0 | 1 | 15 | 10 |
+| HU-03 · Consultar pedidos | 11 | 10 | 10 | 0 | 1 | 15 | 9 |
 | HU-04 · Registrar reposición | 10 | 10 | 10 | 0 | 0 | 11 | 8 |
 | HU-05 · Solicitar devolución | 10 | 10 | 10 | 0 | 0 | 10 | 8 |
-| HU-06 · Procesar devolución | 12 | 12 | 12 | 0 | 0 | 11 | 7 |
-| HU-07 · Gestionar disponibilidad de productos | 3 | 3 | 3 | 0 | 0 | 8 | 2 |
-| HU-08 · Visualizar pedidos en cocina | 5 | 5 | 5 | 0 | 0 | 9 | 4 |
+| HU-06 · Procesar devolución | 9 | 9 | 9 | 0 | 0 | 11 | 7 |
+| HU-07 · Gestionar disponibilidad de productos | 2 | 2 | 2 | 0 | 0 | 8 | 2 |
+| HU-08 · Visualizar pedidos en cocina | 3 | 3 | 3 | 0 | 0 | 9 | 4 |
 | HU-09 · Actualizar estado de productos | 7 | 7 | 7 | 0 | 0 | 11 | 5 |
-| HU-10 · Gestionar usuarios | 13 | 13 | 13 | 0 | 0 | 9 | 6 |
-| HU-11 · Gestionar productos | 10 | 10 | 10 | 0 | 0 | 9 | 6 |
+| HU-10 · Gestionar usuarios | 8 | 8 | 8 | 0 | 0 | 9 | 6 |
+| HU-11 · Gestionar productos | 8 | 8 | 8 | 0 | 0 | 9 | 6 |
 | HU-12 · Consultar ganancias e incidencias | 5 | 5 | 5 | 0 | 0 | 14 | 5 |
-| HU-13 · Iniciar Sesión | 13 | 13 | 13 | 0 | 0 | 10 | 8 |
+| HU-13 · Iniciar Sesión | 8 | 8 | 8 | 0 | 0 | 10 | 8 |
 | HU-14 · Cerrar Sesión | 2 | 1 | 1 | 0 | 1 | 5 | 1 |
 | HU-15 · Recuperar Contraseña (Admin) | 1 | 1 | 1 | 0 | 0 | 7 | 1 |
-| **Total** | **124** | **122** | **122** | **0** | **2** | **153** | **87** |
+| **Total** | **103** | **101** | **101** | **0** | **2** | **153** | **86** |
 
 ## HU-01: Registrar pedido
 
@@ -105,7 +105,7 @@ Como cajera, quiero registrar un pedido con los productos, cantidades y modalida
 
 | Campo | Valor |
 |---|---|
-| Módulo o función | Reglas replicadas: `public/shared/pedido-rules.js`: `esProductoDisponible`, `esCantidadValida`, `esDetalleValido`, `esModalidadPagoValida`, `validarBorradorPedido`, `crearBorradorPedido` (la lógica original está en `public/cajera/registrar-pedido.js` (reglas dentro de los listeners del DOM)) |
+| Módulo o función | Reglas replicadas: `public/shared/pedido-rules.js`: `crearBorradorPedido`, `esCantidadValida`, `esDetalleValido`, `esModalidadPagoValida`, `esProductoDisponible`, `validarBorradorPedido` (la lógica original está en `public/cajera/registrar-pedido.js` (reglas dentro de los listeners del DOM)) |
 | Responsabilidades | Validar productos, cantidades, detalle, modalidad y pago híbrido; calcular el total; crear el borrador del pedido. |
 | Colaboraciones | DOM del formulario, `sessionStorage` (borrador) y Firestore (catálogo en tiempo real con `onProductosChange`). |
 | Entradas | Carrito (producto y cantidad), detalle, modalidad y montos híbridos. |
@@ -123,7 +123,7 @@ Archivo de pruebas: [`tests/hu-01-registrar-pedido.test.js`](../tests/hu-01-regi
 | CP-HU01-03 | CA03 | Acepta cantidades 1 y 10, pero rechaza 0 y 11 | Cantidades 1, 10, 0 y 11 | Acepta 1 y 10; rechaza 0 y 11 | 1 y 10 → `true`; 0 y 11 → `false`. | PASS | Unitaria · reglas replicadas |
 | CP-HU01-04 | CA04 | Acepta detalle opcional hasta 300 caracteres | Detalle vacío, 300 y 301 caracteres | Acepta hasta 300 y rechaza 301 | Vacío y 300 → `true`; 301 → `false`. | PASS | Unitaria · reglas replicadas |
 | CP-HU01-06 | CA06 | Acepta solo las cinco modalidades definidas | Efectivo, Yape, Plin, Transferencia, Híbrido y Tarjeta | Acepta las cinco modalidades definidas y rechaza Tarjeta | Las cinco modalidades dieron `true`; Tarjeta dio `false`. | PASS | Unitaria · reglas replicadas |
-| CP-HU01-08 | CA08 | Registra la modalidad declarada sin verificación externa | Pedido pagado con Yape | El borrador conserva la modalidad declarada | `modalidadPago = Yape` | PASS | Unitaria · reglas replicadas |
+| CP-HU01-08 | CA08 | Guarda la modalidad tal como la declaró la cajera | Pedidos pagados con Yape y con Transferencia | El borrador conserva cada modalidad declarada | `modalidadPago = Yape` y `modalidadPago = Transferencia`. | PASS | Unitaria · reglas replicadas |
 | CP-HU01-09 | CA09 | Rechaza campos obligatorios incompletos | Producto válido y modalidad vacía | Devuelve `MODALIDAD_INVALIDA` | `valido = false` y `MODALIDAD_INVALIDA` | PASS | Unitaria · reglas replicadas |
 | CP-HU01-10 | CA10 | Crea el borrador con total, pago y estado inicial | Dos hamburguesas a S/15, Efectivo | Borrador total S/30, pago Efectivo y estado Pendiente | S/ 30, Efectivo y Pendiente; dos unidades de p1. | PASS | Unitaria · reglas replicadas |
 
@@ -163,7 +163,7 @@ Como cajera, quiero emitir la boleta o factura de un pedido ya registrado, valid
 
 | Campo | Valor |
 |---|---|
-| Módulo o función | Código de la aplicación: `incrementCorrelativo` (`db.js`), `numeroALetras` (`utils.js`).<br>Reglas replicadas: `public/shared/comprobante-rules.js`: `esTipoComprobanteValido`, `puedeEmitirBoletaSimple`, `esDniValido`, `esRucValido`, `empresaAptaParaFactura`, `calcularDesgloseFactura`, `generarNumeroComprobante`, `validarEmision`, `crearDatosCliente` |
+| Módulo o función | Código de la aplicación: `incrementCorrelativo` (`db.js`), `numeroALetras` (`utils.js`).<br>Reglas replicadas: `public/shared/comprobante-rules.js`: `calcularDesgloseFactura`, `crearDatosCliente`, `empresaAptaParaFactura`, `esDniValido`, `esRucValido`, `esTipoComprobanteValido`, `generarNumeroComprobante`, `puedeEmitirBoletaSimple`, `validarEmision` |
 | Responsabilidades | Validar tipo de comprobante, límite de boleta simple, DNI, RUC y estado de la empresa; calcular IGV; formar serie y correlativo. |
 | Colaboraciones | DOM, servicio de consulta DNI/RUC (Google Apps Script), Firestore (configuración y correlativos). |
 | Entradas | Total, tipo y variante de comprobante, DNI, RUC, razón social y domicilio. |
@@ -225,7 +225,7 @@ Como cajera, quiero consultar los pedidos del día y ver el estado general de ca
 
 | Campo | Valor |
 |---|---|
-| Módulo o función | Código de la aplicación: `calculateOrderState` (`utils.js`), `onPedidosDelDia` y `confirmarEntregaPedido` (`db.js`).<br>Reglas replicadas: `public/shared/consulta-pedidos-rules.js`: `pedidosRecientes`, `filtrarPedidos`, `esDelDia`, `calcularEstadoPedido`, `puedeConfirmarEntrega`, `indicadorIncidencia`, `accionesIncidenciaPermitidas` |
+| Módulo o función | Código de la aplicación: `calculateOrderState` (`utils.js`), `onPedidosDelDia` y `confirmarEntregaPedido` (`db.js`).<br>Reglas replicadas: `public/shared/consulta-pedidos-rules.js`: `accionesIncidenciaPermitidas`, `filtrarPedidos`, `indicadorIncidencia`, `pedidosRecientes`, `puedeConfirmarEntrega` |
 | Responsabilidades | Listar los diez pedidos más recientes, filtrar, limitar al día, calcular el estado general, habilitar la entrega y las incidencias. |
 | Colaboraciones | DOM y Firestore en tiempo real (pedidos del día). |
 | Entradas | Lista de pedidos, texto de búsqueda, fechas y estados de productos. |
@@ -239,17 +239,14 @@ Archivo de pruebas: [`tests/hu-03-consultar-pedidos.test.js`](../tests/hu-03-con
 | ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo |
 |---|---|---|---|---|---|---|---|
 | CP-HU03-01 | CA01 | Devuelve como máximo los diez pedidos más recientes | Doce pedidos con fechas ascendentes | Devuelve los diez más recientes en orden descendente | 10 pedidos; primero el ID 11. | PASS | Unitaria · reglas replicadas |
-| CP-HU03-02 | CA02 | Filtra por comprobante o código | Comprobantes B001/F001 y códigos A01/A02 | Filtra por comprobante o código | F001 devolvió A02; #A01 devolvió A01. | PASS | Unitaria · reglas replicadas |
-| CP-HU03-03 | CA03 | Distingue pedidos del día actual | Fecha del mismo día y del día anterior | Solo identifica como actual la primera | Mismo día → `true`; día anterior → `false`. | PASS | Unitaria · reglas replicadas |
+| CP-HU03-02 | CA02 | Filtra por comprobante o código y devuelve vacío sin coincidencias | Comprobantes B001/F001, códigos A01/A02 y búsqueda B999 | F001 devuelve A02, #A01 devuelve A01 y B999 no devuelve pedidos | F001 devolvió A02; #A01 devolvió A01; B999 devolvió una lista vacía. | PASS | Unitaria · reglas replicadas |
 | CP-HU03-12 | CA03 | Entrega solo los pedidos del día actual | Fecha del sistema 27/11/2026 12:00; pedidos del 27/11 08:00 y del 26/11 23:00 | Solo el pedido del 27/11 | Se recibió solo el pedido «hoy». | PASS | Unitaria · código de la aplicación |
-| CP-HU03-04 | CA05 | Calcula los estados generales | Productos Pendiente, En preparación y Listo | Calcula Pendiente, En preparación o Listo | Pendiente, En preparación y Listo, respectivamente. | PASS | Unitaria · reglas replicadas |
 | CP-HU03-11 | CA05 | Calcula el estado general | Productos Pendiente+Pendiente, En preparación+Pendiente, Listo+Pendiente, Listo+Listo | Pendiente, En preparación, En preparación y Listo | Pendiente, En preparación, En preparación y Listo. | PASS | Unitaria · código de la aplicación |
 | CP-HU03-05 | CA06 y CA08 | Solo permite entregar un pedido listo | Pedidos Listo y En preparación | Solo habilita entrega para Listo | Listo → `true`; En preparación → `false`. | PASS | Unitaria · reglas replicadas |
 | CP-HU03-13 | CA08 | Cambia el pedido a Entregado | Pedido en estado Listo | Estado general Entregado | Estado guardado: Entregado. | PASS | Unitaria · código de la aplicación |
 | CP-HU03-06 | CA10 | Prioriza el indicador de devolución procesada | Pedido procesado y pedido con reposición | Prioriza Devolución procesada y muestra Con reposición | «Devolución procesada» y «Con reposición». | PASS | Unitaria · reglas replicadas |
 | CP-HU03-07 | CA11 | Solo habilita incidencias en pedidos entregados | Pedidos Listo y Entregado | Solo el Entregado habilita incidencias | Listo → lista vacía; Entregado → reposición y devolución. | PASS | Unitaria · reglas replicadas |
 | CP-HU03-08 | CA11 | Impide una segunda reposición | Reposición entregada | Solo permite devolución | Una acción permitida: devolución. | PASS | Unitaria · reglas replicadas |
-| CP-HU03-09 | CA12 | Conserva el estado entregado al mostrar una incidencia | Pedido Entregado con reposición | Muestra indicador sin modificar Entregado | Indicador «Con reposición»; el objeto conservó Entregado. | PASS | Unitaria · reglas replicadas |
 | CP-HU03-10 | CA15 | Cierra las acciones después de una solución inicial | Pedido con devolución o reposición previa | No ofrece una segunda solución inicial | Ambas consultas devolvieron listas vacías. | PASS | Unitaria · reglas replicadas |
 | INT-HU03-CA07-01 | CA07 | Caja recibe en tiempo real el cambio hecho por cocina | Pedido con una hamburguesa con preparación; caja y cocina en sesiones separadas | El mismo pedido pasa de «Pendiente» a «En preparación» en caja sin recargar | Pendiente de ejecución | NO EJECUTADO | Interfaz |
 
@@ -286,7 +283,7 @@ Como cajera, quiero registrar la reposición de uno o más productos de un pedid
 
 | Campo | Valor |
 |---|---|
-| Módulo o función | Código de la aplicación: `registrarReposicion` (`db.js`).<br>Reglas replicadas: `public/shared/incidencia-rules.js`: `puedeRegistrarIncidencia`, `unidadesReclamables`, `cantidadReclamoValida`, `motivoValido`, `puedeReponerProducto` |
+| Módulo o función | Código de la aplicación: `registrarReposicion` (`db.js`).<br>Reglas replicadas: `public/shared/incidencia-rules.js`: `cantidadReclamoValida`, `motivoValido`, `puedeRegistrarIncidencia`, `puedeReponerProducto`, `unidadesReclamables` |
 | Responsabilidades | Exigir pedido entregado, calcular unidades reclamables, validar motivo y observación, permitir solo el mismo producto disponible. |
 | Colaboraciones | DOM, Firestore (pedido original y nuevo pedido de reposición) y catálogo de productos. |
 | Entradas | Pedido, producto con unidades repuestas o devueltas, cantidad, motivo, observación y producto del catálogo. |
@@ -342,7 +339,7 @@ Como cajera, quiero registrar la solicitud de devolución de uno o más producto
 
 | Campo | Valor |
 |---|---|
-| Módulo o función | Código de la aplicación: `solicitarDevolucion` (`db.js`).<br>Reglas replicadas: `public/shared/incidencia-rules.js`: `cantidadReclamoValida`, `calcularMontoDevolucion`, `telefonoPeruanoValido`, `cuentaBancariaValida`, `cciValido`, `validarDestinoDevolucion`, `validarSolicitudDevolucion` |
+| Módulo o función | Código de la aplicación: `solicitarDevolucion` (`db.js`).<br>Reglas replicadas: `public/shared/incidencia-rules.js`: `calcularMontoDevolucion`, `cantidadReclamoValida`, `cciValido`, `cuentaBancariaValida`, `telefonoPeruanoValido`, `validarDestinoDevolucion`, `validarSolicitudDevolucion` |
 | Responsabilidades | Limitar la cantidad reclamable, calcular el monto, validar modalidad, destino del reembolso y contacto. |
 | Colaboraciones | DOM y Firestore (colección de devoluciones y pedido asociado). |
 | Entradas | Productos y cantidades, modalidad, teléfono, cuenta o CCI, titular y contacto. |
@@ -399,7 +396,7 @@ Como administrador, quiero ver las solicitudes de devolución pendientes y regis
 
 | Campo | Valor |
 |---|---|
-| Módulo o función | Código de la aplicación: `procesarDevolucion` (`db.js`).<br>Reglas replicadas: `public/shared/incidencia-rules.js`: `validarProcesamientoDevolucion`, `clasificarNotaCredito` |
+| Módulo o función | Código de la aplicación: `procesarDevolucion` (`db.js`).<br>Reglas replicadas: `public/shared/incidencia-rules.js`: `validarProcesamientoDevolucion` |
 | Responsabilidades | Exigir comprobante adjunto y destino válido, impedir reprocesar y clasificar la nota de crédito (06 o 07). |
 | Colaboraciones | DOM, carga de archivo, Firestore (devolución, pedidos y correlativo de nota de crédito). |
 | Entradas | Estado de la solicitud, archivo, modalidad, destino, monto del pedido y monto devuelto. |
@@ -418,10 +415,7 @@ Archivo de pruebas: [`tests/hu-06-procesar-devolucion.test.js`](../tests/hu-06-p
 | CP-HU06-03 | CA07 | Valida el destino corregido | Transferencia con cuenta 123 | Reporta `DESTINO_INVALIDO` | `DESTINO_INVALIDO` | PASS | Unitaria · reglas replicadas |
 | CP-HU06-11 | CA07 | Registra el canal real corregido y conserva los datos originales de caja | Original Yape 987654321; real Plin 912345678 | Modalidad efectiva Plin, datos originales conservados, marca de modificación | Plin; original 987654321 conservado; nuevo 912345678; `datosModificadosPorAdmin=true`. | PASS | Unitaria · código de la aplicación |
 | CP-HU06-12 | CA08 | El pedido asociado queda como Devolución procesada | Misma devolución total | Pedido con Devolución procesada y número de nota de crédito | `estadoDevolucion=Procesada`, nota BC01-00000004. | PASS | Unitaria · código de la aplicación |
-| CP-HU06-04 | CA10 | Impide reprocesar una devolución | Estado Procesada con voucher | Reporta `YA_PROCESADA` | `YA_PROCESADA` | PASS | Unitaria · reglas replicadas |
 | CP-HU06-10 | CA10 | Una devolución procesada no puede procesarse otra vez | Procesar dos veces la misma solicitud | El segundo intento se rechaza | Error «ya fue procesada». | PASS | Unitaria · código de la aplicación |
-| CP-HU06-05 | CA11 | Clasifica devolución total con código 06 | Pedido S/30 y devolución S/30 | Nota de crédito código 06 total | `codigo = 06`, `esTotal = true` | PASS | Unitaria · reglas replicadas |
-| CP-HU06-06 | CA11 | Clasifica devolución parcial con código 07 | Pedido S/30 y devolución S/15 | Nota de crédito código 07 parcial | `codigo = 07`, `esTotal = false` | PASS | Unitaria · reglas replicadas |
 | CP-HU06-08 | CA11 | Devolución total de boleta genera nota de crédito BC01 con código 06 | Pedido de S/ 30 con boleta; se devuelven S/ 30; último correlativo BC01 = 3 | Número BC01-00000004 y código 06 | BC01-00000004, código 06, comprobante modificado Boleta. | PASS | Unitaria · código de la aplicación |
 | CP-HU06-09 | CA11 | Devolución parcial de factura genera nota de crédito FC01 con código 07 | Pedido de S/ 30 con factura; se devuelven S/ 15; sin notas FC01 previas | Número FC01-00000001 y código 07 | FC01-00000001, código 07, comprobante modificado Factura. | PASS | Unitaria · código de la aplicación |
 
@@ -455,12 +449,12 @@ Como área de cocina, quiero marcar cada producto del menú como disponible o no
 
 | Campo | Valor |
 |---|---|
-| Módulo o función | Código de la aplicación: `updateProductoDisponibilidad` (`db.js`).<br>Reglas replicadas: `public/shared/cocina-rules.js`: `alternarDisponibilidad` |
+| Módulo o función | Código de la aplicación: `updateProductoDisponibilidad` (`db.js`). |
 | Responsabilidades | Alternar un producto entre disponible y no disponible. |
 | Colaboraciones | DOM y Firestore (catálogo en tiempo real). |
 | Entradas | Producto con su disponibilidad. |
 | Salidas | Producto con la disponibilidad invertida. |
-| Tipo de prueba | Unitaria (código de la aplicación y reglas replicadas) |
+| Tipo de prueba | Unitaria (código de la aplicación) |
 
 ### Casos de prueba
 
@@ -468,7 +462,6 @@ Archivo de pruebas: [`tests/hu-07-disponibilidad.test.js`](../tests/hu-07-dispon
 
 | ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo |
 |---|---|---|---|---|---|---|---|
-| CP-HU07-01 | CA02 | Alterna de disponible a no disponible | Producto disponible | Devuelve una copia no disponible | p1 pasó a `disponible = false` en la copia. | PASS | Unitaria · reglas replicadas |
 | CP-HU07-03 | CA02 | Cambia solo la disponibilidad | Producto disponible; se marca No disponible y luego Disponible | Solo cambia el campo de disponibilidad | Los demás campos no cambiaron en ninguno de los dos pasos. | PASS | Unitaria · código de la aplicación |
 | CP-HU07-04 | CA04 | Marcar No disponible no modifica los pedidos registrados | Pedido en preparación con ese producto | El pedido queda igual | El pedido quedó idéntico. | PASS | Unitaria · código de la aplicación |
 
@@ -503,12 +496,12 @@ Como área de cocina, quiero ver los pedidos en curso con sus productos y cantid
 
 | Campo | Valor |
 |---|---|
-| Módulo o función | Código de la aplicación: `onPedidosCocina` (`db.js`).<br>Reglas replicadas: `public/shared/cocina-rules.js`: `pedidoVisibleEnCocina`, `ordenarColaCocina` |
+| Módulo o función | Código de la aplicación: `onPedidosCocina` (`db.js`). |
 | Responsabilidades | Decidir qué pedidos ve cocina y ordenar la cola. |
 | Colaboraciones | Firestore en tiempo real y DOM. |
 | Entradas | Pedidos con estado general, marca de reposición y fechas. |
 | Salidas | Booleano de visibilidad y lista ordenada. |
-| Tipo de prueba | Unitaria (código de la aplicación y reglas replicadas) |
+| Tipo de prueba | Unitaria (código de la aplicación) |
 
 ### Casos de prueba
 
@@ -516,9 +509,7 @@ Archivo de pruebas: [`tests/hu-08-pedidos-cocina.test.js`](../tests/hu-08-pedido
 
 | ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo |
 |---|---|---|---|---|---|---|---|
-| CP-HU08-01 | CA01 | Muestra pendientes, en preparación y listos, no entregados | Estados Pendiente, En preparación, Listo y Entregado | Muestra los tres primeros y oculta Entregado | `true`, `true`, `true`, `false` | PASS | Unitaria · reglas replicadas |
 | CP-HU08-04 | CA01 y CA09 | La cola muestra Pendiente, En preparación y Listo, sin Entregados | 7 pedidos, uno Entregado | Los 6 pedidos no entregados | Se recibieron los 6; el Entregado no apareció. | PASS | Unitaria · código de la aplicación |
-| CP-HU08-02 | CA03 | Prioriza en preparación, reposición y pendiente | Pedido normal, reposición y pedido en preparación | Ordena en preparación, reposición y normal | curso → repo → normal | PASS | Unitaria · reglas replicadas |
 | CP-HU08-05 | CA03 | Antes de los pendientes van las reposiciones, por hora de registro | Reposiciones 10:30 y 11:00; pendiente normal 10:00 | Orden repo 10:30, repo 11:00, normal 10:00 | Orden repo-1, repo-2, normal. | PASS | Unitaria · código de la aplicación |
 | CP-HU08-06 | CA04 | Una reposición nueva no desplaza a los pedidos En preparación | Se agrega una reposición a las 12:00 | Los dos pedidos En preparación siguen primeros | Las dos primeras posiciones siguieron siendo prep-1 y prep-2. | PASS | Unitaria · código de la aplicación |
 
@@ -555,7 +546,7 @@ Como área de cocina, quiero actualizar el estado de cada producto dentro de un 
 
 | Campo | Valor |
 |---|---|
-| Módulo o función | Código de la aplicación: `calculateOrderState` (`utils.js`), llamada por `public/cocina/pedidos.js`.<br>Reglas replicadas: `public/shared/cocina-rules.js`: `siguienteEstadoProducto`, `avanzarProducto`, `puedeIniciarPreparacionGeneral`, `iniciarPreparacionGeneral` |
+| Módulo o función | Código de la aplicación: `calculateOrderState` (`utils.js`), llamada por `public/cocina/pedidos.js`.<br>Reglas replicadas: `public/shared/cocina-rules.js`: `avanzarProducto`, `iniciarPreparacionGeneral`, `puedeIniciarPreparacionGeneral`, `siguienteEstadoProducto` |
 | Responsabilidades | Avanzar el estado según el tipo de producto, impedir saltos y retrocesos, iniciar la preparación general. |
 | Colaboraciones | DOM y Firestore (estado de productos y estado general). |
 | Entradas | Producto o lista de productos con tipo y estado. |
@@ -570,7 +561,7 @@ Archivo de pruebas: [`tests/hu-09-estado-productos.test.js`](../tests/hu-09-esta
 |---|---|---|---|---|---|---|---|
 | CP-HU09-01 | CA01 | Aplica ciclo completo a productos con preparación | Producto Con preparación en Pendiente y En preparación | Avanza secuencialmente a En preparación y Listo | Pendiente → En preparación; En preparación → Listo. | PASS | Unitaria · reglas replicadas |
 | CP-HU09-02 | CA01 | Envía servicios inmediatos directamente a Listo | Servicio inmediato Pendiente | Avanza directamente a Listo | Pendiente → Listo. | PASS | Unitaria · reglas replicadas |
-| CP-HU09-03 | CA02 | Impide saltar o retroceder estados | Producto Listo | No obtiene siguiente estado ni puede avanzar | Siguiente estado `null`; avanzar lanzó una excepción. | PASS | Unitaria · reglas replicadas |
+| CP-HU09-03 | CA02 | Avanza un estado a la vez y no sale de Listo | Producto con preparación en Pendiente, En preparación y Listo | Pendiente pasa a En preparación, En preparación pasa a Listo y Listo no avanza | En preparación; Listo; siguiente estado `null` y excepción al avanzar. | PASS | Unitaria · reglas replicadas |
 | CP-HU09-04 | CA04 | Habilita acción general solo al inicio | Preparados todos Pendientes y uno ya iniciado | Solo habilita la acción al inicio | Todos pendientes → `true`; uno iniciado → `false`. | PASS | Unitaria · reglas replicadas |
 | CP-HU09-05 | CA04 | Inicia preparados sin afectar servicios inmediatos | Preparado Pendiente y servicio inmediato Pendiente | Solo cambia el preparado y recalcula En preparación | Estados individuales En preparación y Pendiente; estado general En preparación. | PASS | Unitaria · reglas replicadas |
 | CP-HU09-07 | CA06 | El estado general se recalcula al cambiar el estado de un producto | Gaseosa y hamburguesa Pendientes; luego Gaseosa Listo; luego ambas Listo | Pendiente, En preparación y Listo | Pendiente, En preparación y Listo. | PASS | Unitaria · código de la aplicación |
@@ -607,7 +598,7 @@ Como administrador, quiero crear y eliminar las cuentas de cajera y de cocina, p
 
 | Campo | Valor |
 |---|---|
-| Módulo o función | Código de la aplicación: `crearCuentaOperativa` y `eliminarCuentaOperativa` (`db.js`).<br>Reglas replicadas: `public/shared/admin-rules.js`: `puedeCrearRol`, `usuarioOperativoValido`, `passwordOperativaValida`, `emailOperativo`; `public/shared/auth-rules.js`: `puedeRecuperarPassword` |
+| Módulo o función | Código de la aplicación: `crearCuentaOperativa` y `eliminarCuentaOperativa` (`db.js`).<br>Reglas replicadas: `public/shared/auth-rules.js`: `puedeRecuperarPassword` |
 | Responsabilidades | Limitar una cuenta por rol, validar usuario y contraseña, formar el correo corporativo. |
 | Colaboraciones | DOM, Firebase Authentication y Firestore (colección de usuarios). |
 | Entradas | Cuentas existentes, rol, usuario y contraseña. |
@@ -620,16 +611,11 @@ Archivo de pruebas: [`tests/hu-10-gestionar-usuarios.test.js`](../tests/hu-10-ge
 
 | ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo |
 |---|---|---|---|---|---|---|---|
-| CP-HU10-01 | CA01 | Permite como máximo una cuenta por rol | Sin usuarios, cajera existente y rol admin | Permite rol libre; bloquea duplicado y admin | Cajera libre → `true`; cajera ocupada y admin → `false`. | PASS | Unitaria · reglas replicadas |
 | CP-HU10-07 | CA01 | Solo se gestionan cuentas de Cajera y Cocina | Rol admin | Se rechaza | Error «no es válido». | PASS | Unitaria · código de la aplicación |
 | CP-HU10-08 | CA01 | No permite una segunda cuenta para el mismo rol | Ya existe cajera; se crea otra | Se rechaza | Error «Ya existe una cuenta activa». | PASS | Unitaria · código de la aplicación |
-| CP-HU10-02 | CA03 | Acepta usuarios de 4 a 20 caracteres alfanuméricos | Usuarios de 4 y 20 caracteres | Ambos son válidos | 4 y 20 caracteres → `true`. | PASS | Unitaria · reglas replicadas |
-| CP-HU10-03 | CA03 | Rechaza longitud, espacios y caracteres especiales | Usuario de 3, con espacio y con símbolo | Rechaza los tres | Los tres identificadores dieron `false`. | PASS | Unitaria · reglas replicadas |
-| CP-HU10-04 | CA03 | Exige contraseña mínima de seis caracteres | Contraseñas de 6 y 5 caracteres | Acepta 6 y rechaza 5 | 6 → `true`; 5 → `false`. | PASS | Unitaria · reglas replicadas |
 | CP-HU10-09 | CA03 | Valida el formato del usuario: 4 a 20 letras o números | `abc`, 21 letras, `caja 01`, `caja!` y `coc1` | Rechaza los cuatro primeros y acepta `coc1` | Cuatro errores de formato; `coc1` creado. | PASS | Unitaria · código de la aplicación |
 | CP-HU10-10 | CA03 | Exige una contraseña de al menos 6 caracteres | Contraseña `12345` | Se rechaza | Error «mínimo de 6 caracteres». | PASS | Unitaria · código de la aplicación |
 | CP-HU10-11 | CA04 | No permite un usuario que ya usa otra cuenta activa | Cocina con `Equipo01`; cajera con `EQUIPO01` | Se rechaza sin distinguir mayúsculas | Error «ya está siendo utilizado». | PASS | Unitaria · código de la aplicación |
-| CP-HU10-05 | CA05 | Genera el correo corporativo | Usuario Cajera1 | Genera cajera1@burger.local | `cajera1@burger.local` | PASS | Unitaria · reglas replicadas |
 | CP-HU10-12 | CA05 | Crea la credencial con el dominio corporativo @burger.local | Cajera `Caja01` con contraseña de 6 caracteres | Correo `caja01@burger.local` en Authentication y en Firestore | Correo `caja01@burger.local` en ambos. | PASS | Unitaria · código de la aplicación |
 | CP-HU10-13 | CA06 | Eliminar la cuenta purga Firestore y Authentication y libera el rol | Crear, eliminar y volver a crear `Caja01` | Documento y credencial eliminados; la nueva creación funciona | Ambos eliminados; la cuenta se volvió a crear. | PASS | Unitaria · código de la aplicación |
 | CP-HU10-06 | CA09 | Rechaza recuperación propia para usuario operativo | Usuario cocina1 | No permite recuperación propia | `false` para cocina1. | PASS | Unitaria · reglas replicadas |
@@ -665,12 +651,12 @@ Como administrador, quiero crear, modificar y eliminar los productos del menú, 
 
 | Campo | Valor |
 |---|---|
-| Módulo o función | Código de la aplicación: `crearProducto`, `actualizarProducto`, `eliminarProducto` (`db.js`) y `normalizarTipo` (`utils.js`).<br>Reglas replicadas: `public/shared/admin-rules.js`: `validarProducto` |
+| Módulo o función | Código de la aplicación: `crearProducto`, `actualizarProducto`, `eliminarProducto` (`db.js`) y `normalizarTipo` (`utils.js`). |
 | Responsabilidades | Validar nombre, precio y tipo; detectar nombres duplicados. |
 | Colaboraciones | DOM y Firestore (catálogo). |
 | Entradas | Nombre, precio, tipo, identificador y productos existentes. |
 | Salidas | Resultado de validación con lista de errores; nombre normalizado. |
-| Tipo de prueba | Unitaria (código de la aplicación y reglas replicadas) |
+| Tipo de prueba | Unitaria (código de la aplicación) |
 
 ### Casos de prueba
 
@@ -678,12 +664,10 @@ Archivo de pruebas: [`tests/hu-11-gestionar-productos.test.js`](../tests/hu-11-g
 
 | ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo |
 |---|---|---|---|---|---|---|---|
-| CP-HU11-01 | CA01 | Acepta nombre, precio positivo y tipo permitido | Hamburguesa, S/15, Con preparación | Producto válido | `valido = true`, lista de errores vacía. | PASS | Unitaria · reglas replicadas |
 | CP-HU11-06 | CA01 | Exige nombre y precio positivo | Nombre vacío; precios 0, -1 y `abc` | Los cuatro se rechazan | Errores «obligatorio» y «valor positivo». | PASS | Unitaria · código de la aplicación |
 | CP-HU11-07 | CA01 y CA03 | Crea el producto con su tipo y Disponible por defecto | `  Papas fritas `, precio `7.5`, tipo `servicio inmediato` | Nombre sin espacios, precio 7.5, Servicio inmediato, Disponible | Esos cuatro valores guardados. | PASS | Unitaria · código de la aplicación |
 | CP-HU11-13 | CA01 | Reconoce los dos tipos sin importar mayúsculas ni tildes | Variantes con mayúsculas y sin tildes | Servicio inmediato o Con preparación | Las seis variantes se normalizaron correctamente. | PASS | Unitaria · código de la aplicación |
 | CP-HU11-08 | CA02 | Rechaza un nombre existente sin distinguir mayúsculas ni espacios al inicio o final | Existente «Hamburguesa Royal»; nuevo « hamburguesa ROYAL » | Se rechaza | Error «Ya existe un producto». | PASS | Unitaria · código de la aplicación |
-| CP-HU11-04 | CA04 | Permite editar el mismo producto | Edición del mismo ID con nuevo precio | No se considera duplicado de sí mismo | `valido = true` para el mismo ID. | PASS | Unitaria · reglas replicadas |
 | CP-HU11-09 | CA04 | Modifica nombre y precio sin cambiar el identificador | Producto p1; precio 19.9 | Precio actualizado y mismos identificadores | Precio 19.9; identificadores p1 y p2 sin cambios. | PASS | Unitaria · código de la aplicación |
 | CP-HU11-10 | CA04 | Al modificar aplica la misma validación de nombre único | Renombrar p2 a «HAMBURGUESA royal» | Se rechaza | Error «Ya existe otro producto». | PASS | Unitaria · código de la aplicación |
 | CP-HU11-11 | CA05 | El tipo no cambia al modificar el producto | Actualizar p1 enviando tipo Servicio inmediato | El tipo sigue siendo Con preparación | Tipo guardado: Con preparación. | PASS | Unitaria · código de la aplicación |
@@ -725,7 +709,7 @@ Como administrador, quiero consultar las ganancias del negocio en un rango de fe
 
 | Campo | Valor |
 |---|---|
-| Módulo o función | Código de la aplicación: `getPedidosRango` y `getDevolucionesRango` (`db.js`).<br>Reglas replicadas: `public/shared/admin-rules.js`: `rangoFechasValido`, `calcularResumenVentas`, `resumenMotivos` |
+| Módulo o función | Código de la aplicación: `getPedidosRango` y `getDevolucionesRango` (`db.js`).<br>Reglas replicadas: `public/shared/admin-rules.js`: `calcularResumenVentas`, `rangoFechasValido`, `resumenMotivos` |
 | Responsabilidades | Validar el rango de fechas, calcular ventas, pagos por modalidad, ventas por producto, neto y resumen de motivos. |
 | Colaboraciones | DOM, Firestore (pedidos, devoluciones y catálogo del rango). |
 | Entradas | Fechas, pedidos y devoluciones. |
@@ -776,7 +760,7 @@ Como usuario del sistema (administrador, cajera o cocina), quiero iniciar sesió
 
 | Campo | Valor |
 |---|---|
-| Módulo o función | Código de la aplicación: `login`, `getUserRole` y `redirectToRoleHome` (`auth.js`).<br>Reglas replicadas: `public/shared/auth-rules.js`: `normalizarIdentificador`, `mensajeErrorLogin`, `rutaInicialRol`, `rolPermitido` |
+| Módulo o función | Código de la aplicación: `login`, `getUserRole` y `redirectToRoleHome` (`auth.js`).<br>Reglas replicadas: `public/shared/auth-rules.js`: `rolPermitido` |
 | Responsabilidades | Normalizar el identificador, dar un mensaje genérico, resolver la ruta y los permisos por rol, decidir la vigencia de la sesión. |
 | Colaboraciones | DOM, Firebase Authentication, Firestore (rol de cuentas operativas) y `sessionStorage`. |
 | Entradas | Identificador, rol, permisos y tokens de sesión. |
@@ -790,15 +774,10 @@ Archivo de pruebas: [`tests/hu-13-iniciar-sesion.test.js`](../tests/hu-13-inicia
 | ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo |
 |---|---|---|---|---|---|---|---|
 | CP-HU13-14 | CA01 | El rol se deduce de la credencial, sin pedir seleccionarlo | Correos de admin, cajera y cocina | admin, cajera y cocina | admin, cajera y cocina. | PASS | Unitaria · código de la aplicación |
-| CP-HU13-01 | CA02 | Conserva el correo válido del administrador | ADMIN@empresa.pe | Normaliza correo y reconoce administrador | `admin@empresa.pe`, identificador válido y `esAdmin = true`. | PASS | Unitaria · reglas replicadas |
 | CP-HU13-09 | CA02 | El administrador inicia sesión con su correo | `admin@empresa.pe` con su contraseña | Rol admin y autenticación con ese correo | Rol admin; inicio de sesión con `admin@empresa.pe`. | PASS | Unitaria · código de la aplicación |
-| CP-HU13-02 | CA03 | Normaliza usuario operativo al dominio corporativo | Cajera01 y cajera01@burger.local | Normaliza ambos al correo corporativo | Cajera01 produjo `cajera01@burger.local`; el identificador completo también fue válido. | PASS | Unitaria · reglas replicadas |
 | CP-HU13-10 | CA03 | Cajera ingresa solo con su usuario o con el dominio corporativo | `Cajera01` y `cajera01@burger.local` | Rol cajera; ambos autentican `cajera01@burger.local` | Rol cajera en ambos; correo `cajera01@burger.local` en ambos. | PASS | Unitaria · código de la aplicación |
-| CP-HU13-03 | CA04 | Rechaza identificador vacío o inválido | Vacío y abc | Rechaza identificadores inválidos | Ambos dieron `false`. | PASS | Unitaria · reglas replicadas |
-| CP-HU13-04 | CA04 y CA05 | Usa un mensaje genérico | Cualquier credencial incorrecta | Mensaje único Credenciales inválidas | La función devolvió «Credenciales inválidas.». | PASS | Unitaria · reglas replicadas |
 | CP-HU13-11 | CA04 | Credenciales incorrectas o vacías dan el mismo mensaje genérico | Contraseña errónea de admin y de cajera, correo inexistente y campos vacíos | «Credenciales inválidas.» en los cuatro casos | El mismo mensaje en los cuatro. | PASS | Unitaria · código de la aplicación |
 | CP-HU13-12 | CA05 | Una cuenta operativa no creada por el administrador se trata como inválida | Credencial `cocina01` en Authentication sin cuenta en Firestore | «Credenciales inválidas.», cierre de sesión y sin rol guardado | Mensaje genérico, `signOut` ejecutado, rol nulo. | PASS | Unitaria · código de la aplicación |
-| CP-HU13-05 | CA06 | Redirige cada rol a su pantalla | Roles admin, cajera y cocina | Devuelve la ruta principal de cada rol | Rutas `../admin/index.html`, `../cajera/registrar-pedido.html` y `../cocina/pedidos.html`. | PASS | Unitaria · reglas replicadas |
 | CP-HU13-13 | CA06 | Redirige a la pantalla principal de cada rol | Roles cajera, cocina y admin | Rutas de caja, cocina y administración | `../cajera/registrar-pedido.html`, `../cocina/pedidos.html`, `../admin/index.html`. | PASS | Unitaria · código de la aplicación |
 | CP-HU13-06 | CA07 | Restringe funciones por rol | Cajera frente a permisos cajera/admin | Permite su rol y bloquea otro | Permiso cajera → `true`; permiso admin → `false`. | PASS | Unitaria · reglas replicadas |
 | CP-HU13-15 | CA08 | Tras iniciar sesión el rol queda guardado para la sesión | Inicio de sesión de cajera | Rol cajera en la sesión | `currentUserRole=cajera`. | PASS | Unitaria · código de la aplicación |
@@ -888,7 +867,7 @@ Archivo de pruebas: [`tests/hu-15-recuperar-password.test.js`](../tests/hu-15-re
 
 | ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo |
 |---|---|---|---|---|---|---|---|
-| CP-HU15-01 | CA01 | Permite mostrar recuperación al correo del administrador | admin@empresa.pe | Permite recuperación | Elegibilidad `true`. | PASS | Unitaria · reglas replicadas |
+| CP-HU15-01 | CA01 | Ofrece recuperación al correo del administrador y no a un usuario sin correo | `admin@empresa.pe` y `cajera01` | Recuperación permitida para el administrador y negada para el usuario | `true` y `false`. | PASS | Unitaria · reglas replicadas |
 
 ## Tarjetas de responsabilidades y colaboraciones
 
