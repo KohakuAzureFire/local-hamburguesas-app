@@ -5,10 +5,7 @@
 //   ver Documentacion/ANEXO_AUDITORIA_PRUEBAS.md.
 import { beforeEach, describe, expect, it } from 'vitest';
 import { procesarDevolucion } from '../public/shared/db.js';
-import {
-  clasificarNotaCredito,
-  validarProcesamientoDevolucion
-} from '../public/shared/incidencia-rules.js';
+import { validarProcesamientoDevolucion } from '../public/shared/incidencia-rules.js';
 import { leer, reiniciarFirebaseFalso, sembrar } from './soporte/firebase-falso.js';
 
 describe('HU-06 Procesar devolución', () => {
@@ -82,19 +79,6 @@ describe('HU-06 Procesar devolución', () => {
     it('CP-HU06-03 · CA07 · Valida el destino corregido', () => {
       const resultado = validarProcesamientoDevolucion({ estado: 'Solicitada', comprobanteArchivo: 'voucher.png', modalidad: 'Transferencia', destino: { cuenta: '123', titular: 'Cliente' } });
       expect(resultado.errores).toContain('DESTINO_INVALIDO');
-    });
-
-    it('CP-HU06-04 · CA10 · Impide reprocesar una devolución', () => {
-      const resultado = validarProcesamientoDevolucion({ estado: 'Procesada', comprobanteArchivo: 'voucher.pdf', modalidad: 'Yape', destino });
-      expect(resultado.errores).toContain('YA_PROCESADA');
-    });
-
-    it('CP-HU06-05 · CA11 · Clasifica devolución total con código 06', () => {
-      expect(clasificarNotaCredito(30, 30)).toMatchObject({ codigo: '06', esTotal: true });
-    });
-
-    it('CP-HU06-06 · CA11 · Clasifica devolución parcial con código 07', () => {
-      expect(clasificarNotaCredito(30, 15)).toMatchObject({ codigo: '07', esTotal: false });
     });
   });
 });

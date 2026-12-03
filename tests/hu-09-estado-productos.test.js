@@ -38,7 +38,9 @@ describe('HU-09 Actualizar estado de productos', () => {
       expect(siguienteEstadoProducto({ tipo: 'Servicio inmediato', estado: 'Pendiente' })).toBe('Listo');
     });
 
-    it('CP-HU09-03 · CA02 · Impide saltar o retroceder estados', () => {
+    it('CP-HU09-03 · CA02 · Avanza un estado a la vez y no sale de Listo', () => {
+      expect(avanzarProducto({ tipo: 'Con preparación', estado: 'Pendiente' }).estado).toBe('En preparación');
+      expect(avanzarProducto({ tipo: 'Con preparación', estado: 'En preparación' }).estado).toBe('Listo');
       expect(siguienteEstadoProducto({ tipo: 'Con preparación', estado: 'Listo' })).toBeNull();
       expect(() => avanzarProducto({ tipo: 'Con preparación', estado: 'Listo' })).toThrow('no puede avanzar');
     });

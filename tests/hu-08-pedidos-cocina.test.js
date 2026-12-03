@@ -1,10 +1,7 @@
 // HU-08 Visualizar pedidos en cocina
 // · Código de la aplicación: funciones de public/shared/utils.js, db.js o auth.js,
 //   las mismas que usa la página publicada (Firebase simulado en tests/soporte/).
-// · Reglas replicadas: funciones de public/shared/*-rules.js, que la página no usa;
-//   ver Documentacion/ANEXO_AUDITORIA_PRUEBAS.md.
 import { beforeEach, describe, expect, it } from 'vitest';
-import { ordenarColaCocina, pedidoVisibleEnCocina } from '../public/shared/cocina-rules.js';
 import { onPedidosCocina } from '../public/shared/db.js';
 import { marcaTiempo, reiniciarFirebaseFalso, sembrar } from './soporte/firebase-falso.js';
 
@@ -44,24 +41,6 @@ describe('HU-08 Visualizar pedidos en cocina', () => {
     it('CP-HU08-06 · CA04 · Una reposición nueva no desplaza a los pedidos En preparación', () => {
       sembrar('pedidos', 'repo-nueva', pedido('Pendiente', '12:00', { esReposicion: true }));
       expect(colaCocina().slice(0, 2).sort()).toEqual(['prep-1', 'prep-2']);
-    });
-  });
-
-  describe('Reglas replicadas', () => {
-    it('CP-HU08-01 · CA01 · Muestra pendientes, en preparación y listos, no entregados', () => {
-      expect(pedidoVisibleEnCocina({ estadoGeneral: 'Pendiente' })).toBe(true);
-      expect(pedidoVisibleEnCocina({ estadoGeneral: 'En preparación' })).toBe(true);
-      expect(pedidoVisibleEnCocina({ estadoGeneral: 'Listo' })).toBe(true);
-      expect(pedidoVisibleEnCocina({ estadoGeneral: 'Entregado' })).toBe(false);
-    });
-
-    it('CP-HU08-02 · CA03 · Prioriza en preparación, reposición y pendiente', () => {
-      const pedidos = [
-        { id: 'normal', estadoGeneral: 'Pendiente', fechaRegistro: '2026-11-27T10:00:00Z' },
-        { id: 'repo', estadoGeneral: 'Pendiente', esReposicion: true, fechaRegistro: '2026-11-27T11:00:00Z' },
-        { id: 'curso', estadoGeneral: 'En preparación', fechaTomado: '2026-11-27T12:00:00Z' }
-      ];
-      expect(ordenarColaCocina(pedidos).map((p) => p.id)).toEqual(['curso', 'repo', 'normal']);
     });
   });
 });

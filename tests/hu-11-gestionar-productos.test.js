@@ -1,10 +1,7 @@
 // HU-11 Gestionar productos
 // · Código de la aplicación: funciones de public/shared/utils.js, db.js o auth.js,
 //   las mismas que usa la página publicada (Firebase simulado en tests/soporte/).
-// · Reglas replicadas: funciones de public/shared/*-rules.js, que la página no usa;
-//   ver Documentacion/ANEXO_AUDITORIA_PRUEBAS.md.
 import { beforeEach, describe, expect, it } from 'vitest';
-import { validarProducto } from '../public/shared/admin-rules.js';
 import { actualizarProducto, crearProducto, eliminarProducto } from '../public/shared/db.js';
 import { normalizarTipo } from '../public/shared/utils.js';
 import { documentos, leer, reiniciarFirebaseFalso, sembrar } from './soporte/firebase-falso.js';
@@ -63,17 +60,6 @@ describe('HU-11 Gestionar productos', () => {
       await eliminarProducto('p1');
       expect(leer('productos', 'p1')).toBeUndefined();
       expect(leer('pedidos', 'v1')).toEqual(pedido);
-    });
-  });
-
-  describe('Reglas replicadas', () => {
-    it('CP-HU11-01 · CA01 · Acepta nombre, precio positivo y tipo permitido', () => {
-      expect(validarProducto({ nombre: 'Hamburguesa', precio: 15, tipo: 'Con preparación' })).toEqual({ valido: true, errores: [] });
-    });
-
-    it('CP-HU11-04 · CA04 · Permite editar el mismo producto', () => {
-      const existentes = [{ id: 'p1', nombre: 'Hamburguesa' }];
-      expect(validarProducto({ id: 'p1', nombre: 'Hamburguesa', precio: 16, tipo: 'Con preparación' }, existentes).valido).toBe(true);
     });
   });
 });

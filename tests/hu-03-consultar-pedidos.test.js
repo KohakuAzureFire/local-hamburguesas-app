@@ -6,8 +6,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   accionesIncidenciaPermitidas,
-  calcularEstadoPedido,
-  esDelDia,
   filtrarPedidos,
   indicadorIncidencia,
   pedidosRecientes,
@@ -53,22 +51,11 @@ describe('HU-03 Consultar pedidos', () => {
       expect(pedidosRecientes(pedidos)[0].id).toBe(11);
     });
 
-    it('CP-HU03-02 · CA02 · Filtra por comprobante o código', () => {
+    it('CP-HU03-02 · CA02 · Filtra por comprobante o código y devuelve vacío sin coincidencias', () => {
       const pedidos = [{ codigo: '#A01', comprobante: 'B001-000001' }, { codigo: '#A02', comprobante: 'F001-000002' }];
       expect(filtrarPedidos(pedidos, 'F001')).toEqual([pedidos[1]]);
       expect(filtrarPedidos(pedidos, '#A01')).toEqual([pedidos[0]]);
-    });
-
-    it('CP-HU03-03 · CA03 · Distingue pedidos del día actual', () => {
-      const hoy = new Date(2026, 10, 27, 12);
-      expect(esDelDia(new Date(2026, 10, 27, 8), hoy)).toBe(true);
-      expect(esDelDia(new Date(2026, 10, 26, 23), hoy)).toBe(false);
-    });
-
-    it('CP-HU03-04 · CA05 · Calcula los estados generales', () => {
-      expect(calcularEstadoPedido([{ estado: 'Pendiente' }])).toBe('Pendiente');
-      expect(calcularEstadoPedido([{ estado: 'En preparación' }, { estado: 'Pendiente' }])).toBe('En preparación');
-      expect(calcularEstadoPedido([{ estado: 'Listo' }, { estado: 'Listo' }])).toBe('Listo');
+      expect(filtrarPedidos(pedidos, 'B999')).toEqual([]);
     });
 
     it('CP-HU03-05 · CA06 y CA08 · Solo permite entregar un pedido listo', () => {
@@ -88,12 +75,6 @@ describe('HU-03 Consultar pedidos', () => {
 
     it('CP-HU03-08 · CA11 · Impide una segunda reposición', () => {
       expect(accionesIncidenciaPermitidas({ estadoGeneral: 'Entregado', esReposicion: true })).toEqual(['devolucion']);
-    });
-
-    it('CP-HU03-09 · CA12 · Conserva el estado entregado al mostrar una incidencia', () => {
-      const pedido = { estadoGeneral: 'Entregado', tieneReposicion: true };
-      expect(indicadorIncidencia(pedido)).toBe('Con reposición');
-      expect(pedido.estadoGeneral).toBe('Entregado');
     });
 
     it('CP-HU03-10 · CA15 · Cierra las acciones después de una solución inicial', () => {

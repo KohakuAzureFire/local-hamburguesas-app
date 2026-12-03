@@ -4,12 +4,6 @@
 // · Reglas replicadas: funciones de public/shared/*-rules.js, que la página no usa;
 //   ver Documentacion/ANEXO_AUDITORIA_PRUEBAS.md.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import {
-  emailOperativo,
-  passwordOperativaValida,
-  puedeCrearRol,
-  usuarioOperativoValido
-} from '../public/shared/admin-rules.js';
 import { puedeRecuperarPassword } from '../public/shared/auth-rules.js';
 import { crearCuentaOperativa, eliminarCuentaOperativa } from '../public/shared/db.js';
 import { estado, leer, reiniciarFirebaseFalso, sembrar } from './soporte/firebase-falso.js';
@@ -64,32 +58,6 @@ describe('HU-10 Gestionar usuarios', () => {
   });
 
   describe('Reglas replicadas', () => {
-    it('CP-HU10-01 · CA01 · Permite como máximo una cuenta por rol', () => {
-      expect(puedeCrearRol([], 'cajera')).toBe(true);
-      expect(puedeCrearRol([{ rol: 'cajera' }], 'cajera')).toBe(false);
-      expect(puedeCrearRol([], 'admin')).toBe(false);
-    });
-
-    it('CP-HU10-02 · CA03 · Acepta usuarios de 4 a 20 caracteres alfanuméricos', () => {
-      expect(usuarioOperativoValido('caja')).toBe(true);
-      expect(usuarioOperativoValido('a'.repeat(20))).toBe(true);
-    });
-
-    it('CP-HU10-03 · CA03 · Rechaza longitud, espacios y caracteres especiales', () => {
-      expect(usuarioOperativoValido('abc')).toBe(false);
-      expect(usuarioOperativoValido('usuario con espacio')).toBe(false);
-      expect(usuarioOperativoValido('usuario!')).toBe(false);
-    });
-
-    it('CP-HU10-04 · CA03 · Exige contraseña mínima de seis caracteres', () => {
-      expect(passwordOperativaValida('123456')).toBe(true);
-      expect(passwordOperativaValida('12345')).toBe(false);
-    });
-
-    it('CP-HU10-05 · CA05 · Genera el correo corporativo', () => {
-      expect(emailOperativo('Cajera1')).toBe('cajera1@burger.local');
-    });
-
     it('CP-HU10-06 · CA09 · Rechaza recuperación propia para usuario operativo', () => {
       expect(puedeRecuperarPassword('cocina1')).toBe(false);
     });

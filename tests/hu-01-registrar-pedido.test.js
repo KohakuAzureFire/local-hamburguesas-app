@@ -1,6 +1,4 @@
 // HU-01 Registrar pedido
-// · Código de la aplicación: funciones de public/shared/utils.js, db.js o auth.js,
-//   las mismas que usa la página publicada (Firebase simulado en tests/soporte/).
 // · Reglas replicadas: funciones de public/shared/*-rules.js, que la página no usa;
 //   ver Documentacion/ANEXO_AUDITORIA_PRUEBAS.md.
 import { describe, expect, it } from 'vitest';
@@ -47,9 +45,9 @@ describe('HU-01 Registrar pedido', () => {
       expect(esModalidadPagoValida('Tarjeta')).toBe(false);
     });
 
-    it('CP-HU01-08 · CA08 · Registra la modalidad declarada sin verificación externa', () => {
-      const borrador = crearBorradorPedido({ carrito: [item()], modalidadPago: 'Yape' });
-      expect(borrador.modalidadPago).toBe('Yape');
+    it('CP-HU01-08 · CA08 · Guarda la modalidad tal como la declaró la cajera', () => {
+      expect(crearBorradorPedido({ carrito: [item()], modalidadPago: 'Yape' }).modalidadPago).toBe('Yape');
+      expect(crearBorradorPedido({ carrito: [item()], modalidadPago: 'Transferencia' }).modalidadPago).toBe('Transferencia');
     });
 
     it('CP-HU01-09 · CA09 · Rechaza campos obligatorios incompletos', () => {
