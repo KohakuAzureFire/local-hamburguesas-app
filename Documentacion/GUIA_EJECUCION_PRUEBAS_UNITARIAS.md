@@ -16,8 +16,9 @@ La página publicada en Netlify (https://local-burguer.netlify.app) se genera de
 
 | Archivo o carpeta | Para qué sirve |
 |---|---|
-| `tests/codigo-real/` | 13 suites (48 casos) que importan el código real de la aplicación: `public/shared/utils.js`, `db.js` y `auth.js`. |
-| `tests/modulos-reglas/` | 14 suites (74 casos) sobre los módulos `*-rules.js`, que la página no usa. Se conservan los casos que se comportan igual que `main`. |
+| `tests/hu-XX-*/` | Una carpeta por historia de usuario (15). |
+| `tests/hu-XX-*/codigo-real.test.js` | 13 archivos (48 casos) que importan el código de la aplicación: `public/shared/utils.js`, `db.js` y `auth.js`. |
+| `tests/hu-XX-*/reglas-replicadas.test.js` | 14 archivos (74 casos) sobre los módulos `*-rules.js`, que la página no usa. Se conservan los casos que se comportan igual que `main`. |
 | `tests/soporte/` y `vitest.config.js` | Firebase en memoria y sustitutos de `sessionStorage` y `window.location`, usados solo por las pruebas. |
 | `Documentacion/` | Este documento, el informe `CASOS_DE_PRUEBA_CA_15_HU.md`, el `ANEXO_AUDITORIA_PRUEBAS.md` y la carpeta `evidencias/`. |
 | `package.json` y `package-lock.json` | Declaran Vitest para instalarlo con npm. |
@@ -26,7 +27,7 @@ La página publicada en Netlify (https://local-burguer.netlify.app) se genera de
 
 Ningún archivo existente de la aplicación (`auth.js`, `db.js`, `firebase-config.js`, páginas HTML, estilos) se modifica, y ninguna página importa los módulos `*-rules.js`. Por eso esta rama no cambia el comportamiento ni la apariencia de la página publicada.
 
-Las pruebas de `tests/codigo-real/` sí ejecutan el código de la página. Las páginas importan Firebase desde la CDN de Google; durante las pruebas, `vitest.config.js` redirige esos imports a `tests/soporte/firebase-falso.js`, una base de datos en memoria. Así se ejecutan las funciones reales sin conectarse a Firebase y sin leer ni escribir datos reales.
+Las pruebas de los archivos `codigo-real.test.js` sí ejecutan el código de la página. Las páginas importan Firebase desde la CDN de Google; durante las pruebas, `vitest.config.js` redirige esos imports a `tests/soporte/firebase-falso.js`, una base de datos en memoria. Así se ejecutan las funciones reales sin conectarse a Firebase y sin leer ni escribir datos reales.
 
 Esta rama reemplaza a la rama anterior `pruebas-unitarias-guiadas`, que además modificaba código de la aplicación (sesiones, transacciones, emuladores y estilos).
 
@@ -67,8 +68,8 @@ Tests       122 passed (122)
 Para ejecutar solo un grupo:
 
 ```powershell
-npx vitest run tests/codigo-real
-npx vitest run tests/modulos-reglas
+npx vitest run codigo-real
+npx vitest run reglas-replicadas
 ```
 
 ## Ejecutar en modo interactivo
@@ -98,33 +99,33 @@ Al instalar `@vitest/ui`, npm lo agrega a `package.json` y `package-lock.json` l
 
 ## Ejecutar una HU específica
 
-Ejemplo para HU-11 (código real y módulo de reglas):
+Ejemplo para HU-11 (ejecuta los dos archivos de su carpeta):
 
 ```powershell
-npx vitest run tests/codigo-real/hu-11-gestionar-productos.test.js tests/modulos-reglas/hu-11-gestionar-productos.test.js
+npx vitest run tests/hu-11-gestionar-productos
 ```
 
 ## Estructura
 
 ```text
 tests/
-├── codigo-real/          # importan public/shared/utils.js, db.js y auth.js
-│   ├── hu-02-emitir-comprobante.test.js
-│   ├── ...
-│   └── hu-14-cerrar-sesion.test.js
-├── modulos-reglas/       # importan public/shared/*-rules.js
-│   ├── hu-01-registrar-pedido.test.js
-│   ├── ...
-│   └── hu-15-recuperar-password.test.js
+├── hu-01-registrar-pedido/
+│   └── reglas-replicadas.test.js
+├── hu-02-emitir-comprobante/
+│   ├── codigo-real.test.js        # importa public/shared/utils.js, db.js o auth.js
+│   └── reglas-replicadas.test.js  # importa public/shared/*-rules.js
+├── ...
+├── hu-15-recuperar-password/
+│   └── reglas-replicadas.test.js
 └── soporte/
     ├── firebase-falso.js
     └── navegador-falso.js
 ```
 
-Cada HU tiene un archivo propio en cada grupo (HU-01 y HU-15 no tienen archivo en `codigo-real/` porque su lógica está dentro de la pantalla). El nombre de cada prueba comienza con el identificador usado en `CASOS_DE_PRUEBA_CA_15_HU.md`:
+Cada HU tiene su carpeta. HU-01 y HU-15 solo tienen `reglas-replicadas.test.js` porque su lógica está dentro de la pantalla; HU-14 solo tiene `codigo-real.test.js`. Dentro de cada archivo, los casos van ordenados por criterio de aceptación. El nombre de cada prueba comienza con el identificador usado en `CASOS_DE_PRUEBA_CA_15_HU.md`:
 
 ```javascript
-it('CP-HU01-03 | CA03 acepta cantidades 1 y 10, pero rechaza 0 y 11', () => {
+it('CP-HU01-03 · CA03 · Acepta cantidades 1 y 10, pero rechaza 0 y 11', () => {
   expect(esCantidadValida(1)).toBe(true);
   expect(esCantidadValida(10)).toBe(true);
   expect(esCantidadValida(0)).toBe(false);
@@ -159,7 +160,7 @@ En casos simples, Arrange y Act pueden escribirse directamente dentro del `expec
 
 ## Cómo se construyó la suite
 
-La especificación se tomó de las cinco épicas de esta carpeta. Para cada HU se leyó el enunciado de sus CA, se identificó qué decisión toma el código y se eligieron entradas capaces de distinguir una implementación correcta de una incorrecta. Cada archivo de Vitest agrupa una historia con `describe`; cada `it` conserva el ID del caso y su CA. Las pruebas de `tests/codigo-real/` importan las funciones que usa la página (`utils.js`, `db.js`, `auth.js`). Para comprobar que pueden fallar, se alteraron ocho líneas del código real, una por vez, y en cada caso falló la prueba correspondiente ([verificación](evidencias/unitarias/verificacion-mutaciones.md)). Las de `tests/modulos-reglas/` importan los módulos `*-rules.js`, que reproducen reglas escritas dentro de las pantallas; la página no los importa.
+La especificación se tomó de las cinco épicas de esta carpeta. Para cada HU se leyó el enunciado de sus CA, se identificó qué decisión toma el código y se eligieron entradas capaces de distinguir una implementación correcta de una incorrecta. Cada archivo de Vitest agrupa una historia con `describe`; cada `it` conserva el ID del caso y su CA. Las pruebas de los archivos `codigo-real.test.js` importan las funciones que usa la página (`utils.js`, `db.js`, `auth.js`). Para comprobar que pueden fallar, se alteraron ocho líneas del código real, una por vez, y en cada caso falló la prueba correspondiente ([verificación](evidencias/unitarias/verificacion-mutaciones.md)). Las de los archivos `reglas-replicadas.test.js` importan los módulos `*-rules.js`, que reproducen reglas escritas dentro de las pantallas; la página no los importa.
 
 **Selección de datos de frontera.** El criterio CA03 de [HU-01 · Registrar pedido](1_Gestionar_Pedidos.md) admite de 1 a 10 unidades por producto. Una implementación que usara `cantidad < 10` aceptaría 5 pero rechazaría 10. Para detectar errores en ambos extremos se eligieron 0, 1, 10 y 11.
 
@@ -170,10 +171,10 @@ La especificación se tomó de las cinco épicas de esta carpeta. Para cada HU s
 | 10 | `true` | Se excluyó el máximo permitido |
 | 11 | `false` | Se admitió una cantidad superior al máximo |
 
-Busca `CP-HU01-03` en [la prueba de HU-01](../tests/modulos-reglas/hu-01-registrar-pedido.test.js). Cada número es la entrada, la llamada a la función es la acción y `toBe` compara la salida con la predicción escrita antes de ejecutar. Para ver esa prueba por nombre:
+Busca `CP-HU01-03` en [la prueba de HU-01](../tests/hu-01-registrar-pedido/reglas-replicadas.test.js). Cada número es la entrada, la llamada a la función es la acción y `toBe` compara la salida con la predicción escrita antes de ejecutar. Para ver esa prueba por nombre:
 
 ```powershell
-npx vitest run tests/modulos-reglas/hu-01-registrar-pedido.test.js -t CP-HU01-03 --reporter=verbose
+npx vitest run tests/hu-01-registrar-pedido/reglas-replicadas.test.js -t CP-HU01-03 --reporter=verbose
 ```
 
 ## Procedimiento de verificación en el entorno desplegado
@@ -211,14 +212,14 @@ Para repetir este flujo de forma automatizada, reproduce esas acciones con dos c
 **Herramienta:** Vitest.  
 **Entorno:** Node.js local, desde la raíz del repositorio.
 
-Esta variante de `CP-HU01-03` muestra cómo comparar entradas y salidas en el mismo orden. La ruta de importación corresponde a un archivo ubicado en `tests/modulos-reglas/`. El [archivo de HU-01](../tests/modulos-reglas/hu-01-registrar-pedido.test.js) comprueba cada cantidad por separado. En la variante siguiente, la posición de cada valor booleano identifica la entrada que lo produjo.
+Esta variante de `CP-HU01-03` muestra cómo comparar entradas y salidas en el mismo orden. La ruta de importación corresponde a un archivo ubicado en una carpeta `tests/hu-XX-*/`. El [archivo de HU-01](../tests/hu-01-registrar-pedido/reglas-replicadas.test.js) comprueba cada cantidad por separado. En la variante siguiente, la posición de cada valor booleano identifica la entrada que lo produjo.
 
 ```javascript
 import { describe, expect, it } from 'vitest';
 import { esCantidadValida } from '../../public/shared/pedido-rules.js';
 
 describe('HU-01 · Cantidad por producto', () => {
-  it('CP-HU01-03 | CA03 comprueba ambos bordes', () => {
+  it('CP-HU01-03 · CA03 · Comprueba ambos bordes', () => {
     const cantidades = [0, 1, 10, 11];             // Preparar
     const obtenidos = cantidades.map(esCantidadValida); // Ejecutar
     expect(obtenidos).toEqual([false, true, true, false]); // Comparar
@@ -330,7 +331,7 @@ import { leer, reiniciarFirebaseFalso } from '../soporte/firebase-falso.js';
 
 beforeEach(() => reiniciarFirebaseFalso());
 
-it('CP-HU11-07 | CA01 y CA03 crea el producto con su tipo y Disponible por defecto', async () => {
+it('CP-HU11-07 · CA01 y CA03 · Crea el producto con su tipo y Disponible por defecto', async () => {
   const creado = await crearProducto({ nombre: '  Papas fritas ', precio: '7.5', tipo: 'servicio inmediato' });
   expect(leer('productos', creado.id)).toMatchObject({
     nombre: 'Papas fritas', precio: 7.5, tipo: 'Servicio inmediato', disponible: true
@@ -339,7 +340,7 @@ it('CP-HU11-07 | CA01 y CA03 crea el producto con su tipo y Disponible por defec
 ```
 
 ```powershell
-npx vitest run tests/codigo-real/hu-11-gestionar-productos.test.js -t CP-HU11-07
+npx vitest run tests/hu-11-gestionar-productos/codigo-real.test.js -t CP-HU11-07
 ```
 
 Para ver que la prueba depende del código real, cambia temporalmente `disponible: true` por `disponible: false` en `crearProducto` (`public/shared/db.js`), vuelve a ejecutar y observa el FAIL. Después restaura el archivo con `git checkout -- public/shared/db.js`.
@@ -356,7 +357,7 @@ El pedido contiene tres hamburguesas y una ya fue repuesta. Quedan dos unidades 
 import { expect, it } from 'vitest';
 import { unidadesReclamables, cantidadReclamoValida } from '../../public/shared/incidencia-rules.js';
 
-it('CP-HU04-02 | descuenta la reposición anterior', () => {
+it('CP-HU04-02 · CA01 · Descuenta la reposición anterior', () => {
   const producto = {
     id: 'p1', nombre: 'Hamburguesa', cantidad: 3,
     unidadesRepuestas: 1, unidadesDevueltas: 0
@@ -369,7 +370,7 @@ it('CP-HU04-02 | descuenta la reposición anterior', () => {
 ```
 
 ```powershell
-npm test -- --run tests/modulos-reglas/hu-04-registrar-reposicion.test.js -t CP-HU04-02
+npm test -- --run tests/hu-04-registrar-reposicion/reglas-replicadas.test.js -t CP-HU04-02
 ```
 
 Una variante para practicar consiste en cambiar las unidades devueltas de cero a uno. Antes de ejecutar, calcular cuántas quedan y escribir el nuevo resultado esperado. El estado del pedido entregado se comprueba por separado en `CP-HU04-01`.
@@ -412,8 +413,8 @@ Al ejecutarlo, sustituir el texto pendiente por la ruta y el control observados.
 - `Documentacion/CASOS_DE_PRUEBA_CA_15_HU.md`: informe para presentar (historias, CA, casos, datos y resultados).
 - `Documentacion/ANEXO_AUDITORIA_PRUEBAS.md`: respaldo técnico (evidencia, casos eliminados, diferencias entre documentación y código, observaciones).
 - `Documentacion/GUIA_EJECUCION_PRUEBAS_UNITARIAS.md`: comandos y explicación.
-- `tests/codigo-real/hu-XX-*.test.js`: pruebas unitarias sobre el código real de la aplicación.
-- `tests/modulos-reglas/hu-XX-*.test.js`: pruebas unitarias sobre los módulos de reglas.
+- `tests/hu-XX-*/codigo-real.test.js`: pruebas unitarias sobre el código de la aplicación.
+- `tests/hu-XX-*/reglas-replicadas.test.js`: pruebas unitarias sobre las reglas replicadas.
 - `tests/soporte/`: Firebase simulado y sustitutos del navegador para las pruebas.
 - `public/shared/*-rules.js`: reglas de negocio que importan las pruebas.
 - `Documentacion/evidencias/unitarias/`: registro de la última ejecución (`ejecucion.md`), salida de consola (`vitest-salida.log`) y reporte JSON (`vitest-resultados.json`).

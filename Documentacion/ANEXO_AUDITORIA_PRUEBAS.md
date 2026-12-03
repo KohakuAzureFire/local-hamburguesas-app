@@ -18,11 +18,11 @@ Cada fila con estado PASS del informe corresponde a un caso con estado `passed` 
 
 ## Cómo se prueba el código de la aplicación
 
-Las páginas importan Firebase desde la CDN de Google. Durante las pruebas, `vitest.config.js` redirige esos imports a `tests/soporte/firebase-falso.js`, una base de datos en memoria; `tests/soporte/navegador-falso.js` sustituye `sessionStorage` y `window.location`. Así, `tests/codigo-real/` ejecuta las funciones reales de `utils.js`, `db.js` y `auth.js` sin conectarse a Firebase. Estas pruebas verifican la lógica de cada función, no la conexión con Firebase ni sus reglas de seguridad.
+Las páginas importan Firebase desde la CDN de Google. Durante las pruebas, `vitest.config.js` redirige esos imports a `tests/soporte/firebase-falso.js`, una base de datos en memoria; `tests/soporte/navegador-falso.js` sustituye `sessionStorage` y `window.location`. Así, los archivos `tests/hu-XX-*/codigo-real.test.js` ejecutan las funciones reales de `utils.js`, `db.js` y `auth.js` sin conectarse a Firebase. Estas pruebas verifican la lógica de cada función, no la conexión con Firebase ni sus reglas de seguridad.
 
 ## Reglas replicadas y código original
 
-Los casos de `tests/modulos-reglas/` importan `public/shared/*-rules.js`. La aplicación publicada no importa esos módulos: cada pantalla aplica su propia versión. Los 74 casos conservados se compararon manualmente con el código de `main` y se comportan igual.
+Los casos de `tests/hu-XX-*/reglas-replicadas.test.js` importan `public/shared/*-rules.js`. La aplicación publicada no importa esos módulos: cada pantalla aplica su propia versión. Los 74 casos conservados se compararon manualmente con el código de `main` y se comportan igual.
 
 | Historia | Código original de la regla en la aplicación |
 |---|---|
@@ -138,4 +138,4 @@ Se registran sin corregir el producto. Las pruebas siguen el comportamiento impl
 
 ## Trazabilidad entre informe y código de prueba
 
-Cada caso usa el mismo identificador en el informe y en Vitest. Por ejemplo, `CP-HU01-03` está en `tests/modulos-reglas/hu-01-registrar-pedido.test.js` y `CP-HU11-07` en `tests/codigo-real/hu-11-gestionar-productos.test.js`. Los casos `INT-` están descritos en `GUIA_EJECUCION_PRUEBAS_UNITARIAS.md`.
+Cada caso usa el mismo identificador en el informe y en Vitest. Por ejemplo, `CP-HU01-03` está en `tests/hu-01-registrar-pedido/reglas-replicadas.test.js` y `CP-HU11-07` en `tests/hu-11-gestionar-productos/codigo-real.test.js`. Los casos `INT-` están descritos en `GUIA_EJECUCION_PRUEBAS_UNITARIAS.md`.
