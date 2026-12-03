@@ -136,6 +136,163 @@ Se registran sin corregir el producto. Las pruebas siguen el comportamiento impl
 | OBS-01 | `crearCuentaOperativa` (`public/shared/db.js`) guarda la contraseña de cajera y cocina en texto plano en Firestore (campo `password`). No contradice ningún CA, pero es un riesgo de seguridad. |
 | OBS-02 | `numeroALetras` (`public/shared/utils.js`) escribe 21 como «VEINTE Y UN» y 25 como «VEINTE Y CINCO», en lugar de «VEINTIÚN» y «VEINTICINCO» (ejecutado con Node el 2026-12-03). HU-02/CA10 no fija la redacción, por lo que no se agregó un caso. |
 
+## Pruebas de interfaz diseñadas (no ejecutadas)
+
+El equipo decidió presentar solo pruebas unitarias. Los dos casos de interfaz del informe (`INT-HU03-CA07-01` e `INT-HU14-CA02-01`) quedan diseñados y sin ejecutar; este material describe cómo se ejecutarían con Playwright sobre la aplicación publicada. Antes de usarlo hay que tener en cuenta que la aplicación usa el Firebase de producción, por lo que cada ejecución escribe datos reales.
+
+### Procedimiento de verificación en el entorno desplegado
+
+1. **Identifica la versión.** La página publicada corresponde a la rama `main`. En tu clon ejecuta `git switch main`, `git pull --ff-only` y `git rev-parse --short HEAD`, y registra ese commit como la versión probada. Las reglas unitarias se ejecutan desde la rama `pruebas-unitarias`. Ejecuta la suite como explica la guía para obtener la referencia unitaria.
+2. **Prepara el entorno.** Usa la URL de pruebas que publique el equipo desde `public/`, cuentas de prueba para los roles que intervienen y pedidos identificables. Comprueba que puedes iniciar sesión y consultar el catálogo. La [configuración](../public/shared/firebase-config.js) usa el proyecto de Firebase de producción incluso en localhost, por lo que todo pedido o cuenta creado durante estas pruebas queda en los datos reales; usa datos identificables como de prueba.
+3. **Selecciona el criterio.** Abre el [informe por HU](CASOS_DE_PRUEBA_CA_15_HU.md). Hay 72 CA clasificados como «Requiere interfaz/integración» y 43 marcados como «Unitaria parcial · interfaz pendiente»; en estos últimos la regla ya pasó en Vitest y falta comprobar su parte observable. Por ejemplo, HU-01/CA01 contiene tanto la regla de disponibilidad como el estado deshabilitado del control en caja.
+4. **Diseña el caso antes de probar.** Copia el ID del CA, indica el rol, la pantalla inicial y los datos concretos. Escribe una acción reproducible y lo que debería poder observar otra persona. Asigna un ID distinto a cada escenario, por ejemplo `INT-HU03-CA07-01`. Elige escenarios adicionales cuando el criterio tenga varias condiciones.
+5. **Ejecuta y conserva evidencia.** Anota qué ocurrió, fecha, versión y captura o registro. Usa «Aprobada» cuando coincida con lo esperado, «Fallida» cuando observes una diferencia y «Bloqueada» cuando falte un requisito del entorno. Si falla, conserva el primer resultado y añade la repetición con el commit corregido.
+6. **Actualiza el informe.** Añade el caso bajo su HU, identifica el nivel (interfaz o integración) y enlaza la evidencia. Actualiza el resumen por nivel. Marca un CA como verificado de forma integral cuando exista evidencia para todas las condiciones de su enunciado. Varias ejecuciones sobre un mismo CA siguen correspondiendo a un solo criterio.
+
+#### Protocolo INT-HU03-CA07-01 · Sincronización entre caja y cocina
+
+| Campo | INT-HU03-CA07-01 · Actualización de estados |
+|---|---|
+| Preparación | Abrir caja y cocina con sus cuentas en perfiles distintos. Desde caja emitir un pedido con una hamburguesa con preparación. Anotar su comprobante. |
+| Acción | En caja, abrir la consulta del día y localizar ese pedido. En cocina, iniciar la preparación de la hamburguesa. Mantener abierta la consulta de caja. |
+| Resultado esperado | El mismo pedido pasa de «Pendiente» a «En preparación» en caja sin recargar la pantalla. |
+| Evidencia | Grabar ambas vistas o tomar capturas con el comprobante y el estado antes y después. |
+| Resultado obtenido y estado | Pendiente de ejecución en la versión publicada. |
+
+Para repetir este flujo de forma automatizada, reproduce esas acciones con dos contextos de navegador en Playwright. Comprueba primero que caja muestra «Pendiente», dispara la acción desde cocina y espera que **esa misma fila** muestre «En preparación». Ese cambio observado por el segundo usuario es la evidencia que pide el CA.
+
+#### Plantilla para los siguientes resultados
+
+| ID / CA | Nivel y rol | Datos y pasos | Esperado | Obtenido | Estado | Fecha, commit y evidencia |
+|---|---|---|---|---|---|---|
+| | | | | | Pendiente | |
+
+### INT-HU03-CA07-01 en Playwright · Dos sesiones, caja y cocina
+
+**Tipo de prueba:** Interfaz e integración entre caja y cocina.  
+**Herramienta:** Playwright.  
+**Entorno:** Navegador local conectado a la aplicación del entorno académico, desde la carpeta de laboratorio.
+
+**Estado del ejemplo: preparado para ejecutar en el entorno académico.** Emite un pedido nuevo del día con una hamburguesa con preparación, déjalo pendiente y anota su comprobante completo. Usa cuentas de caja y cocina de ese entorno. Cada repetición necesita otro pedido pendiente porque el clic inicia la preparación.
+
+Desde la raíz del repositorio crea una carpeta de práctica **hermana del clon**. Así Playwright tiene sus propias dependencias. En PowerShell:
+
+```powershell
+cd ..
+mkdir laboratorio-hamburguesas
+cd laboratorio-hamburguesas
+npm init -y
+npm install -D @playwright/test
+npx playwright install chromium
+notepad cocina-caja.spec.cjs
+```
+
+Pega este archivo completo en el editor y guárdalo:
+
+```javascript
+const { test, expect } = require('@playwright/test');
+
+function dato(nombre) {
+  const valor = process.env[nombre];
+  if (!valor) throw new Error('Falta configurar ' + nombre);
+  return valor;
+}
+
+async function entrar(pagina, rol, destino) {
+  await pagina.goto(new URL('/login/index.html', dato('URL_PRUEBAS')).href);
+  await pagina.locator('#identifier').fill(dato(rol + '_USUARIO'));
+  await pagina.locator('#password').fill(dato(rol + '_CLAVE'));
+  await pagina.locator('#login-form [type="submit"]').click();
+  await expect(pagina).toHaveURL(url => url.pathname === destino);
+  await expect(pagina.locator('html')).toHaveAttribute('data-auth-ready', 'true');
+}
+
+test('INT-HU03-CA07-01 | caja recibe el cambio de cocina', async ({ page: caja, browser }) => {
+  // Preparar dos sesiones independientes y seleccionar el pedido del ejercicio.
+  const cocina = await browser.newContext();
+  try {
+    const cocinero = await cocina.newPage();
+    await entrar(caja, 'CAJA', '/cajera/registrar-pedido.html');
+    await entrar(cocinero, 'COCINA', '/cocina/pedidos.html');
+    await caja.goto(new URL('/cajera/consultar-pedidos.html', dato('URL_PRUEBAS')).href);
+
+    const numero = dato('COMPROBANTE');
+    await caja.locator('#buscar-comprobante').fill(numero);
+    const fila = caja.locator('#pedidos-tbody tr').filter({
+      has: caja.getByText(numero, { exact: true })
+    });
+    await expect(fila).toHaveCount(1);
+    await expect(fila.getByText('Pendiente', { exact: true })).toBeVisible();
+    const id = await fila.locator('.ver-detalle').getAttribute('data-id');
+    if (!id || !/^[a-zA-Z0-9_-]+$/.test(id)) throw new Error('ID de pedido inesperado');
+
+    // Actuar en cocina sobre ese ID. El clic cambia el pedido de prueba.
+    const iniciar = cocinero.locator('[data-action="iniciar-todo"][data-pid="' + id + '"]');
+    await iniciar.click();
+
+    // Observar en la sesión original de caja, sin recargarla.
+    await expect(fila.getByText('En preparación', { exact: true }))
+      .toBeVisible({ timeout: 15000 });
+  } finally {
+    await cocina.close();
+  }
+});
+```
+
+En la misma ventana de PowerShell, introduce los datos del entorno. Usa PowerShell 7 para la entrada oculta con `-MaskInput`. En Windows PowerShell 5.1 puedes cargar las claves con `(Get-Credential -UserName $env:CAJA_USUARIO -Message 'Cuenta de caja').GetNetworkCredential().Password` y su equivalente para cocina.
+
+```powershell
+$env:URL_PRUEBAS = Read-Host 'URL completa del entorno académico'
+$env:COMPROBANTE = Read-Host 'Serie y número del pedido pendiente'
+$env:CAJA_USUARIO = Read-Host 'Usuario de caja'
+$env:CAJA_CLAVE = Read-Host 'Clave de caja' -MaskInput
+$env:COCINA_USUARIO = Read-Host 'Usuario de cocina'
+$env:COCINA_CLAVE = Read-Host 'Clave de cocina' -MaskInput
+npx playwright test cocina-caja.spec.cjs --headed --workers=1 --reporter=list
+Remove-Item Env:CAJA_CLAVE, Env:COCINA_CLAVE
+```
+
+Si termina con `1 passed`, registra el comprobante de prueba, el commit desplegado y el cambio observado de Pendiente a En preparación. Si falla, la línea indicada distingue tres situaciones: acceso al entorno, identificación del pedido y propagación del nuevo estado. Anota en el informe hasta qué paso llegó.
+
+**Cómo adaptarlo al siguiente criterio.** Para HU-08/CA07 prepara un pedido *Listo*, localízalo en ambas sesiones y comprueba primero que la tarjeta existe en cocina. Desde la fila de caja pulsa `.confirmar-entrega`. La aserción final debe comprobar que la tarjeta de **ese pedido** desaparece de cocina. Conserva dos sesiones, cambia la acción y escribe el resultado que exige ese CA.
+
+### INT-HU14-CA02-01 en Playwright · Cierre de sesión desde caja
+
+**Tipo de prueba:** Interfaz de cierre de sesión.  
+**Herramienta:** Playwright.  
+**Entorno:** Navegador local conectado a la aplicación del entorno académico, desde la carpeta de laboratorio.
+
+Se necesita la aplicación en el entorno académico y una cuenta de caja habilitada. La evidencia buscada es visible en dos momentos: el botón está disponible con la sesión abierta y, tras un clic, aparece el formulario de ingreso. Este recorrido cubre la pantalla de registro de pedidos. Para completar el CA01 se debe repetir en las demás pantallas protegidas y registrar cada resultado.
+
+Añadir este bloque al final de `cocina-caja.spec.cjs` del caso anterior. Reutiliza la función `entrar` y las importaciones de ese archivo. Configurar `URL_PRUEBAS`, `CAJA_USUARIO` y `CAJA_CLAVE` como en ese caso antes de ejecutarlo.
+
+```javascript
+test('INT-HU14-CA02-01 | cerrar sesión desde caja', async ({ page }) => {
+  await entrar(page, 'CAJA', '/cajera/registrar-pedido.html');
+  const cerrar = page.getByRole('button', { name: 'Cerrar Sesión', exact: true });
+  await expect(cerrar).toBeVisible();
+  await cerrar.click();
+  await expect(page).toHaveURL(url => url.pathname === '/login/index.html');
+  await expect(page.locator('#identifier')).toBeVisible();
+});
+```
+
+Desde la carpeta de laboratorio:
+
+```powershell
+npx playwright test cocina-caja.spec.cjs --grep INT-HU14-CA02-01 --headed --reporter=list
+```
+
+| Caso | Resultado esperado | Resultado obtenido | Estado |
+|---|---|---|---|
+| INT-HU14-CA02-01 | Un clic en «Cerrar Sesión» desde caja devuelve al formulario de ingreso. | Pendiente de ejecución en el entorno académico. | Pendiente |
+
+Al ejecutarlo, sustituir el texto pendiente por la ruta y el control observados. Si falla, anotar la primera aserción que falló y conservar la salida.
+
+## Rama anterior
+
+La rama `pruebas-unitarias` reemplazó a `pruebas-unitarias-guiadas` (último commit `f153bf8`), que además modificaba código de la aplicación (sesiones, transacciones, emuladores y estilos). Esa rama se eliminó de GitHub.
+
 ## Trazabilidad entre informe y código de prueba
 
-Cada caso usa el mismo identificador en el informe y en Vitest. Por ejemplo, `CP-HU01-03` está en `tests/hu-01-registrar-pedido.test.js` y `CP-HU11-07` en `tests/hu-11-gestionar-productos.test.js`. Los casos `INT-` están descritos en `GUIA_EJECUCION_PRUEBAS_UNITARIAS.md`.
+Cada caso usa el mismo identificador en el informe y en Vitest. Por ejemplo, `CP-HU01-03` está en `tests/hu-01-registrar-pedido.test.js` y `CP-HU11-07` en `tests/hu-11-gestionar-productos.test.js`. Los casos `INT-` están descritos en [Pruebas de interfaz diseñadas](#pruebas-de-interfaz-diseñadas-no-ejecutadas).

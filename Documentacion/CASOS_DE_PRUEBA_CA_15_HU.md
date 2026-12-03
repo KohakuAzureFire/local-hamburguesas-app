@@ -251,7 +251,7 @@ Archivo de pruebas: [`tests/hu-03-consultar-pedidos.test.js`](../tests/hu-03-con
 | CP-HU03-08 | CA11 | Impide una segunda reposición | Reposición entregada | Solo permite devolución | Una acción permitida: devolución. | PASS | Unitaria · reglas replicadas |
 | CP-HU03-09 | CA12 | Conserva el estado entregado al mostrar una incidencia | Pedido Entregado con reposición | Muestra indicador sin modificar Entregado | Indicador «Con reposición»; el objeto conservó Entregado. | PASS | Unitaria · reglas replicadas |
 | CP-HU03-10 | CA15 | Cierra las acciones después de una solución inicial | Pedido con devolución o reposición previa | No ofrece una segunda solución inicial | Ambas consultas devolvieron listas vacías. | PASS | Unitaria · reglas replicadas |
-| INT-HU03-CA07-01 | CA07 | caja recibe en tiempo real el cambio hecho por cocina | Pedido con una hamburguesa con preparación; caja y cocina en sesiones separadas | El mismo pedido pasa de «Pendiente» a «En preparación» en caja sin recargar | Pendiente de ejecución | NO EJECUTADO | Interfaz |
+| INT-HU03-CA07-01 | CA07 | Caja recibe en tiempo real el cambio hecho por cocina | Pedido con una hamburguesa con preparación; caja y cocina en sesiones separadas | El mismo pedido pasa de «Pendiente» a «En preparación» en caja sin recargar | Pendiente de ejecución | NO EJECUTADO | Interfaz |
 
 ## HU-04: Registrar reposición
 
@@ -844,7 +844,7 @@ Archivo de pruebas: [`tests/hu-14-cerrar-sesion.test.js`](../tests/hu-14-cerrar-
 | ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo |
 |---|---|---|---|---|---|---|---|
 | CP-HU14-03 | CA02 | Cierra la sesión de inmediato y vuelve al inicio de sesión | Sesión de cajera abierta en registrar pedido | Cierre en Firebase, sesión local vacía y redirección al login | `signOut` ejecutado, datos de sesión borrados, ruta `../login/index.html`. | PASS | Unitaria · código de la aplicación |
-| INT-HU14-CA02-01 | CA02 | cerrar sesión desde caja | Cuenta de cajera; botón «Cerrar Sesión» | Vuelve al formulario de inicio de sesión | Pendiente de ejecución | NO EJECUTADO | Interfaz |
+| INT-HU14-CA02-01 | CA02 | Cerrar sesión desde caja | Cuenta de cajera; botón «Cerrar Sesión» | Vuelve al formulario de inicio de sesión | Pendiente de ejecución | NO EJECUTADO | Interfaz |
 
 ## HU-15: Recuperar Contraseña (Admin)
 
