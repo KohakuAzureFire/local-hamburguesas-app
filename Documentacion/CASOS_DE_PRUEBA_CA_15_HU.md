@@ -7,7 +7,7 @@ Verificar los criterios de aceptación (CA) de las 15 historias de usuario de Bu
 ## Alcance
 
 - **Historias:** HU-01 a HU-15, con 153 criterios de aceptación.
-- **Tipo de prueba:** unitaria, con Vitest 5.1.2. Se diseñaron además 2 casos de interfaz (Playwright) que todavía no se ejecutan.
+- **Tipo de prueba:** unitaria automatizada, con Vitest 5.1.2.
 - **Unidades probadas:**
   - **Código de la aplicación (48 casos):** funciones de `public/shared/utils.js`, `db.js` y `auth.js`, las mismas que usa la página publicada. Firebase se reemplaza por una base de datos en memoria para no tocar datos reales.
   - **Reglas replicadas (53 casos):** funciones de `public/shared/*-rules.js` que reproducen reglas escritas dentro de las pantallas. La página no usa estos módulos; se conservaron solo los casos que se comportan igual que la aplicación y que no repiten una prueba sobre el código real.
@@ -19,11 +19,9 @@ Verificar los criterios de aceptación (CA) de las 15 historias de usuario de Bu
 
 | Indicador | Valor |
 |---|---:|
-| Casos diseñados | 103 |
-| Casos ejecutados | 101 |
+| Casos diseñados y ejecutados | 101 |
 | Casos aprobados (PASS) | 101 |
 | Casos fallidos (FAIL) | 0 |
-| Casos no ejecutados | 2 (interfaz) |
 | CA que requieren prueba de interfaz o integración | 115 de 153 |
 
 ### Cumplimiento funcional
@@ -31,8 +29,6 @@ Verificar los criterios de aceptación (CA) de las 15 historias de usuario de Bu
 ```text
 Cumplimiento funcional (%) = casos PASS / casos ejecutados × 100 = 101 / 101 × 100 = 100 %
 ```
-
-Los 2 casos no ejecutados no se cuentan como aprobados.
 
 ### Cobertura de criterios de aceptación
 
@@ -50,28 +46,31 @@ De esos 86 CA, 45 (29,4 %) tienen al menos una prueba sobre el código de la apl
 
 ### Estado final
 
-**EN EJECUCIÓN.** Los 101 casos ejecutados pasaron, pero 67 CA todavía no tienen prueba unitaria, 53 casos prueban reglas replicadas en lugar del código de la aplicación y faltan las pruebas de interfaz.
+**APROBADO CON OBSERVACIONES.** Los 101 casos ejecutados pasaron y no hay fallos. Observaciones:
+
+- 67 CA no tienen prueba unitaria porque dependen de la pantalla, del tiempo real, de Firebase real o de RENIEC/SUNAT; corresponden a pruebas de interfaz o de integración, fuera del alcance de este informe.
+- 53 casos prueban reglas replicadas, porque esa lógica está escrita dentro de las pantallas. Para que ejecuten el código de la aplicación habría que extraerla a módulos que la página importe.
 
 ### Resultados por historia
 
-| Historia | Casos diseñados | Ejecutados | PASS | FAIL | NO EJECUTADO | CA | CA con prueba unitaria |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| HU-01 · Registrar pedido | 8 | 8 | 8 | 0 | 0 | 10 | 8 |
-| HU-02 · Emitir comprobante de pago | 11 | 11 | 11 | 0 | 0 | 14 | 8 |
-| HU-03 · Consultar pedidos | 11 | 10 | 10 | 0 | 1 | 15 | 9 |
-| HU-04 · Registrar reposición | 10 | 10 | 10 | 0 | 0 | 11 | 8 |
-| HU-05 · Solicitar devolución | 10 | 10 | 10 | 0 | 0 | 10 | 8 |
-| HU-06 · Procesar devolución | 9 | 9 | 9 | 0 | 0 | 11 | 7 |
-| HU-07 · Gestionar disponibilidad de productos | 2 | 2 | 2 | 0 | 0 | 8 | 2 |
-| HU-08 · Visualizar pedidos en cocina | 3 | 3 | 3 | 0 | 0 | 9 | 4 |
-| HU-09 · Actualizar estado de productos | 7 | 7 | 7 | 0 | 0 | 11 | 5 |
-| HU-10 · Gestionar usuarios | 8 | 8 | 8 | 0 | 0 | 9 | 6 |
-| HU-11 · Gestionar productos | 8 | 8 | 8 | 0 | 0 | 9 | 6 |
-| HU-12 · Consultar ganancias e incidencias | 5 | 5 | 5 | 0 | 0 | 14 | 5 |
-| HU-13 · Iniciar Sesión | 8 | 8 | 8 | 0 | 0 | 10 | 8 |
-| HU-14 · Cerrar Sesión | 2 | 1 | 1 | 0 | 1 | 5 | 1 |
-| HU-15 · Recuperar Contraseña (Admin) | 1 | 1 | 1 | 0 | 0 | 7 | 1 |
-| **Total** | **103** | **101** | **101** | **0** | **2** | **153** | **86** |
+| Historia | Casos | PASS | FAIL | CA | CA con prueba unitaria |
+|---|---:|---:|---:|---:|---:|
+| HU-01 · Registrar pedido | 8 | 8 | 0 | 10 | 8 |
+| HU-02 · Emitir comprobante de pago | 11 | 11 | 0 | 14 | 8 |
+| HU-03 · Consultar pedidos | 10 | 10 | 0 | 15 | 9 |
+| HU-04 · Registrar reposición | 10 | 10 | 0 | 11 | 8 |
+| HU-05 · Solicitar devolución | 10 | 10 | 0 | 10 | 8 |
+| HU-06 · Procesar devolución | 9 | 9 | 0 | 11 | 7 |
+| HU-07 · Gestionar disponibilidad de productos | 2 | 2 | 0 | 8 | 2 |
+| HU-08 · Visualizar pedidos en cocina | 3 | 3 | 0 | 9 | 4 |
+| HU-09 · Actualizar estado de productos | 7 | 7 | 0 | 11 | 5 |
+| HU-10 · Gestionar usuarios | 8 | 8 | 0 | 9 | 6 |
+| HU-11 · Gestionar productos | 8 | 8 | 0 | 9 | 6 |
+| HU-12 · Consultar ganancias e incidencias | 5 | 5 | 0 | 14 | 5 |
+| HU-13 · Iniciar Sesión | 8 | 8 | 0 | 10 | 8 |
+| HU-14 · Cerrar Sesión | 1 | 1 | 0 | 5 | 1 |
+| HU-15 · Recuperar Contraseña (Admin) | 1 | 1 | 0 | 7 | 1 |
+| **Total** | **101** | **101** | **0** | **153** | **86** |
 
 ## HU-01: Registrar pedido
 
@@ -248,7 +247,6 @@ Archivo de pruebas: [`tests/hu-03-consultar-pedidos.test.js`](../tests/hu-03-con
 | CP-HU03-07 | CA11 | Solo habilita incidencias en pedidos entregados | Pedidos Listo y Entregado | Solo el Entregado habilita incidencias | Listo → lista vacía; Entregado → reposición y devolución. | PASS | Unitaria · reglas replicadas |
 | CP-HU03-08 | CA11 | Impide una segunda reposición | Reposición entregada | Solo permite devolución | Una acción permitida: devolución. | PASS | Unitaria · reglas replicadas |
 | CP-HU03-10 | CA15 | Cierra las acciones después de una solución inicial | Pedido con devolución o reposición previa | No ofrece una segunda solución inicial | Ambas consultas devolvieron listas vacías. | PASS | Unitaria · reglas replicadas |
-| INT-HU03-CA07-01 | CA07 | Caja recibe en tiempo real el cambio hecho por cocina | Pedido con una hamburguesa con preparación; caja y cocina en sesiones separadas | El mismo pedido pasa de «Pendiente» a «En preparación» en caja sin recargar | Pendiente de ejecución | NO EJECUTADO | Interfaz |
 
 ## HU-04: Registrar reposición
 
@@ -761,9 +759,9 @@ Como usuario del sistema (administrador, cajera o cocina), quiero iniciar sesió
 | Campo | Valor |
 |---|---|
 | Módulo o función | Código de la aplicación: `login`, `getUserRole` y `redirectToRoleHome` (`auth.js`).<br>Reglas replicadas: `public/shared/auth-rules.js`: `rolPermitido` |
-| Responsabilidades | Normalizar el identificador, dar un mensaje genérico, resolver la ruta y los permisos por rol, decidir la vigencia de la sesión. |
+| Responsabilidades | Autenticar con el correo o el usuario, dar un mensaje genérico ante credenciales inválidas, deducir el rol, guardar la sesión y redirigir a la pantalla de cada rol. |
 | Colaboraciones | DOM, Firebase Authentication, Firestore (rol de cuentas operativas) y `sessionStorage`. |
-| Entradas | Identificador, rol, permisos y tokens de sesión. |
+| Entradas | Identificador (correo o usuario), contraseña y rol. |
 | Salidas | Correo normalizado, mensaje, ruta, booleanos. |
 | Tipo de prueba | Unitaria (código de la aplicación y reglas replicadas) |
 
@@ -823,7 +821,6 @@ Archivo de pruebas: [`tests/hu-14-cerrar-sesion.test.js`](../tests/hu-14-cerrar-
 | ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo |
 |---|---|---|---|---|---|---|---|
 | CP-HU14-03 | CA02 | Cierra la sesión de inmediato y vuelve al inicio de sesión | Sesión de cajera abierta en registrar pedido | Cierre en Firebase, sesión local vacía y redirección al login | `signOut` ejecutado, datos de sesión borrados, ruta `../login/index.html`. | PASS | Unitaria · código de la aplicación |
-| INT-HU14-CA02-01 | CA02 | Cerrar sesión desde caja | Cuenta de cajera; botón «Cerrar Sesión» | Vuelve al formulario de inicio de sesión | Pendiente de ejecución | NO EJECUTADO | Interfaz |
 
 ## HU-15: Recuperar Contraseña (Admin)
 
@@ -868,41 +865,3 @@ Archivo de pruebas: [`tests/hu-15-recuperar-password.test.js`](../tests/hu-15-re
 | ID | CA | Caso de prueba | Datos de prueba | Resultado esperado | Resultado obtenido | Estado | Tipo |
 |---|---|---|---|---|---|---|---|
 | CP-HU15-01 | CA01 | Ofrece recuperación al correo del administrador y no a un usuario sin correo | `admin@empresa.pe` y `cajera01` | Recuperación permitida para el administrador y negada para el usuario | `true` y `false`. | PASS | Unitaria · reglas replicadas |
-
-## Tarjetas de responsabilidades y colaboraciones
-
-### Clase o módulo: Pedido
-
-| Responsabilidades | Colaboraciones |
-|---|---|
-| Validar productos, cantidades, detalle, total y modalidad de pago; crear el borrador. | Producto y Comprobante. |
-
-### Clase o módulo: Comprobante
-
-| Responsabilidades | Colaboraciones |
-|---|---|
-| Validar tipo, DNI/RUC, límite de boleta, IGV, serie y correlativo. | Pedido y datos del cliente. |
-
-### Clase o módulo: Incidencia
-
-| Responsabilidades | Colaboraciones |
-|---|---|
-| Calcular unidades reclamables, validar reposición/devolución y clasificar la nota de crédito. | Pedido, Producto y Comprobante. |
-
-### Clase o módulo: Cocina
-
-| Responsabilidades | Colaboraciones |
-|---|---|
-| Gestionar disponibilidad, ordenar la cola y avanzar estados. | Producto y Pedido. |
-
-### Clase o módulo: Usuario y sesión
-
-| Responsabilidades | Colaboraciones |
-|---|---|
-| Normalizar credenciales, aplicar rol, ruta y vigencia de sesión. | Administrador, Cajera y Cocina. |
-
-### Clase o módulo: Reporte
-
-| Responsabilidades | Colaboraciones |
-|---|---|
-| Validar rangos y resumir ventas, pagos, productos, devoluciones y motivos. | Pedido e Incidencia. |

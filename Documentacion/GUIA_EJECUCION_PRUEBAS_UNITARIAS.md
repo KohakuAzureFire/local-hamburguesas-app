@@ -84,14 +84,14 @@ Para presentar los resultados se puede usar la interfaz gráfica de Vitest:
 npx vitest --ui
 ```
 
-1. La primera vez Vitest avisa `MISSING DEPENDENCY Cannot find dependency '@vitest/ui'` y pregunta si se desea instalar. Se responde `yes` y, al terminar, se vuelve a ejecutar `npx vitest --ui`.
+1. La interfaz ya viene incluida en el proyecto: `npm install` la instala junto con Vitest.
 2. La terminal muestra una línea como `UI started at http://localhost:51204/__vitest__/?token=...`. Se abre **esa dirección completa, con el token** (en la terminal basta `Ctrl + clic`). Si se abre `http://localhost:51204/__vitest__/` sin el token, la página muestra «Vitest UI requires authentication».
 3. El token cambia en cada ejecución, así que se copia de nuevo cada vez.
-4. En la interfaz, el contador superior debe indicar `PASS (15)` y `FAIL (0)`. Cada archivo `hu-XX` se despliega en sus secciones y casos `CP-HUxx-yy · CAzz · …`.
+4. En la interfaz, el contador superior debe indicar `PASS (15)` y `FAIL (0)`: son los 15 archivos, uno por historia. Cada archivo `hu-XX` se despliega en sus secciones y casos `CP-HUxx-yy · CAzz · …`.
 5. Al seleccionar un caso, la pestaña **Report** muestra el resultado y la pestaña **Code** muestra las líneas de la prueba. El botón ▶ vuelve a ejecutar todo y el buscador filtra por texto, por ejemplo `HU-02` o `700`.
 6. Para cerrar la interfaz se presiona `Ctrl + C` en la terminal.
 
-Al instalar `@vitest/ui`, npm lo agrega a `package.json` y `package-lock.json` locales. Esos cambios pueden subirse a la rama o descartarse; no afectan las pruebas ni la aplicación.
+Si al ejecutarlo Vitest pregunta si se desea instalar `@vitest/ui`, falta ejecutar `npm install` después de actualizar la rama con `git pull`.
 
 ## Estructura
 
@@ -141,7 +141,6 @@ En casos simples, los tres pasos caben en una sola línea `expect(funcion(dato))
 |---|---|---|
 | `passed` | PASS | El resultado obtenido coincide con el esperado. |
 | `failed` | FAIL | Hay una diferencia. Vitest muestra el caso, la línea del `expect`, `Expected` (lo que la prueba esperaba) y `Received` (lo que devolvió el código). |
-| Caso diseñado sin ejecutar | NO EJECUTADO | No cuenta como aprobado. |
 
 Ante un FAIL: si el requisito no cambió, el error está en el código y se corrige el código; si el requisito cambió, se actualiza la prueba.
 
@@ -149,7 +148,7 @@ Un PASS de la sección «Código de la aplicación» confirma la función real q
 
 ## Cómo se eligieron los datos
 
-Para cada HU se leyeron sus criterios, se identificó qué decisión toma el código y se eligieron entradas capaces de distinguir una implementación correcta de una incorrecta. Para comprobar que las pruebas pueden fallar, se alteraron ocho líneas del código real, una por vez, y en cada caso falló la prueba correspondiente ([verificación](evidencias/unitarias/verificacion-mutaciones.md)).
+Para cada HU se leyeron sus criterios, se identificó qué decisión toma el código y se eligieron entradas capaces de distinguir una implementación correcta de una incorrecta. Para comprobar que las pruebas pueden fallar, se alteraron once líneas del código, una por vez, y en cada caso falló la prueba correspondiente ([verificación](evidencias/unitarias/verificacion-mutaciones.md)).
 
 **Selección de datos de frontera.** El criterio CA03 de [HU-01 · Registrar pedido](1_Gestionar_Pedidos.md) admite de 1 a 10 unidades por producto. Una implementación que usara `cantidad < 10` aceptaría 5 pero rechazaría 10. Para detectar errores en ambos extremos se eligieron 0, 1, 10 y 11.
 
@@ -163,37 +162,12 @@ Para cada HU se leyeron sus criterios, se identificó qué decisión toma el có
 Busca `CP-HU01-03` en [la prueba de HU-01](../tests/hu-01-registrar-pedido.test.js). Cada número es la entrada, la llamada a la función es la acción y `toBe` compara la salida con la predicción escrita antes de ejecutar. Para ver esa prueba por nombre:
 
 ```powershell
-npx vitest run tests/hu-01-registrar-pedido.test.js -t CP-HU01-03 --reporter=verbose
+npx vitest run -t CP-HU01-03 --reporter=verbose
 ```
 
 ## Ejemplos
 
-### Ejemplo 1 · De una regla a una aserción en Vitest
-
-**Tipo de prueba:** Unitaria de regla de negocio.  
-**Herramienta:** Vitest.  
-**Entorno:** Node.js local, desde la raíz del repositorio.
-
-Esta variante de `CP-HU01-03` muestra cómo comparar entradas y salidas en el mismo orden. La ruta de importación corresponde a un archivo ubicado en `tests/`. El [archivo de HU-01](../tests/hu-01-registrar-pedido.test.js) comprueba cada cantidad por separado. En la variante siguiente, la posición de cada valor booleano identifica la entrada que lo produjo.
-
-```javascript
-import { describe, expect, it } from 'vitest';
-import { esCantidadValida } from '../public/shared/pedido-rules.js';
-
-describe('HU-01 · Cantidad por producto', () => {
-  it('CP-HU01-03 · CA03 · Comprueba ambos bordes', () => {
-    const cantidades = [0, 1, 10, 11];             // Preparar
-    const obtenidos = cantidades.map(esCantidadValida); // Ejecutar
-    expect(obtenidos).toEqual([false, true, true, false]); // Comparar
-  });
-});
-```
-
-### Ejemplo 2 · HU-11/CA03 · Probar el código real con Firebase simulado
-
-**Tipo de prueba:** Unitaria sobre el código real.  
-**Herramienta:** Vitest con `tests/soporte/firebase-falso.js`.  
-**Entorno:** Node.js local, desde la raíz del repositorio.
+### Ejemplo 1 · HU-11/CA03 · Probar el código de la aplicación con Firebase simulado
 
 `crearProducto` está en `public/shared/db.js` y es la misma función que usa la pantalla de productos del administrador. Guarda el producto en Firestore, así que la prueba prepara una base en memoria, llama a la función y lee lo que quedó guardado. Ningún dato llega a Firebase.
 
@@ -213,16 +187,12 @@ it('CP-HU11-07 · CA01 y CA03 · Crea el producto con su tipo y Disponible por d
 ```
 
 ```powershell
-npx vitest run tests/hu-11-gestionar-productos.test.js -t CP-HU11-07
+npx vitest run -t CP-HU11-07
 ```
 
 Para ver que la prueba depende del código real, cambia temporalmente `disponible: true` por `disponible: false` en `crearProducto` (`public/shared/db.js`), vuelve a ejecutar y observa el FAIL. Después restaura el archivo con `git restore public/shared/db.js`.
 
-### Ejemplo 3 · HU-04/CA01 · Preparar un producto con historial
-
-**Tipo de prueba:** Unitaria de regla de negocio.  
-**Herramienta:** Vitest.  
-**Entorno:** Node.js local, desde la raíz del repositorio.
+### Ejemplo 2 · HU-04/CA01 · Preparar un producto con historial
 
 El pedido contiene tres hamburguesas y una ya fue repuesta. Quedan dos unidades reclamables. Al solicitar tres, el sistema estaría atendiendo una unidad por segunda vez. El mismo producto sirve para comprobar tanto el cálculo como la decisión.
 
@@ -243,7 +213,7 @@ it('CP-HU04-02 · CA01 · Descuenta la reposición anterior', () => {
 ```
 
 ```powershell
-npm test -- --run tests/hu-04-registrar-reposicion.test.js -t CP-HU04-02
+npx vitest run -t CP-HU04-02
 ```
 
 Una variante para practicar consiste en cambiar las unidades devueltas de cero a uno. Antes de ejecutar, calcular cuántas quedan y escribir el nuevo resultado esperado. El estado del pedido entregado se comprueba por separado en `CP-HU04-01`.
@@ -271,15 +241,6 @@ El resultado obtenido de cada caso en el informe se escribe después de revisar 
 
 La página publicada en Netlify (https://local-burguer.netlify.app) se genera desde la carpeta `public/` de la rama `main`. Las pruebas viven en la rama `pruebas-unitarias`, que parte de `main` y **solo agrega archivos**; ninguna página los usa, así que la aplicación publicada no cambia.
 
-| Archivo o carpeta | Para qué sirve |
-|---|---|
-| `tests/hu-XX-*.test.js` | Un archivo por historia de usuario (15), con hasta dos secciones: «Código de la aplicación» (48 casos en total), que importa `public/shared/utils.js`, `db.js` y `auth.js`, y «Reglas replicadas» (53 casos), que importa los módulos `*-rules.js` que la página no usa. |
-| `tests/soporte/` y `vitest.config.js` | Firebase en memoria y sustitutos de `sessionStorage` y `window.location`, usados solo por las pruebas. |
-| `Documentacion/` | Este documento, el informe `CASOS_DE_PRUEBA_CA_15_HU.md`, el `ANEXO_AUDITORIA_PRUEBAS.md` y la carpeta `evidencias/`. |
-| `package.json` y `package-lock.json` | Declaran Vitest para instalarlo con npm. |
-| `public/shared/*-rules.js` (7 módulos) | Reglas de negocio que importan las pruebas: `admin`, `auth`, `cocina`, `comprobante`, `consulta-pedidos`, `incidencia` y `pedido`. |
-| `.gitignore` | Evita subir `node_modules/` y reportes de pruebas. |
-
 Las páginas importan Firebase desde la CDN de Google. Durante las pruebas, `vitest.config.js` redirige esos imports a `tests/soporte/firebase-falso.js`, una base de datos en memoria. Así se ejecutan las funciones reales sin conectarse a Firebase y sin leer ni escribir datos reales.
 
 ## Documentos y archivos de referencia
@@ -287,6 +248,8 @@ Las páginas importan Firebase desde la CDN de Google. Durante las pruebas, `vit
 - `Documentacion/CASOS_DE_PRUEBA_CA_15_HU.md`: informe para presentar (historias, CA, casos, datos y resultados).
 - `Documentacion/ANEXO_AUDITORIA_PRUEBAS.md`: respaldo técnico (evidencia, casos eliminados, diferencias entre documentación y código, observaciones y pruebas de interfaz diseñadas).
 - `tests/hu-XX-*.test.js`: pruebas unitarias de cada historia, con sus secciones «Código de la aplicación» y «Reglas replicadas».
-- `tests/soporte/`: Firebase simulado y sustitutos del navegador para las pruebas.
-- `public/shared/*-rules.js`: reglas replicadas que importan las pruebas.
+- `tests/soporte/`: Firebase en memoria y sustitutos de `sessionStorage` y `window.location`, usados solo por las pruebas.
+- `public/shared/*-rules.js` (7 módulos): reglas replicadas que importan las pruebas; la página no los usa.
+- `vitest.config.js`: redirige los imports de Firebase al sustituto de `tests/soporte/` durante las pruebas.
+- `package.json` y `package-lock.json`: declaran Vitest y su interfaz gráfica para instalarlos con `npm install`.
 - `Documentacion/evidencias/unitarias/`: registro de la última ejecución (`ejecucion.md`), salida de consola (`vitest-salida.log`), reporte JSON (`vitest-resultados.json`) y verificación con alteraciones (`verificacion-mutaciones.md`).

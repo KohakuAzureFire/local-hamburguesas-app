@@ -179,7 +179,7 @@ Se registran sin corregir el producto. Las pruebas siguen el comportamiento impl
 
 ## Pruebas de interfaz diseñadas (no ejecutadas)
 
-El equipo decidió presentar solo pruebas unitarias. Los dos casos de interfaz del informe (`INT-HU03-CA07-01` e `INT-HU14-CA02-01`) quedan diseñados y sin ejecutar; este material describe cómo se ejecutarían con Playwright sobre la aplicación publicada. Antes de usarlo hay que tener en cuenta que la aplicación usa el Firebase de producción, por lo que cada ejecución escribe datos reales.
+El equipo decidió presentar solo pruebas unitarias, por lo que los dos casos de interfaz diseñados (`INT-HU03-CA07-01` e `INT-HU14-CA02-01`) se retiraron del informe y quedan aquí como trabajo futuro, sin ejecutar; este material describe cómo se ejecutarían con Playwright sobre la aplicación publicada. Antes de usarlo hay que tener en cuenta que la aplicación usa el Firebase de producción, por lo que cada ejecución escribe datos reales.
 
 ### Procedimiento de verificación en el entorno desplegado
 
@@ -336,4 +336,4 @@ La rama `pruebas-unitarias` reemplazó a `pruebas-unitarias-guiadas` (último co
 
 ## Trazabilidad entre informe y código de prueba
 
-Cada caso usa el mismo identificador en el informe y en Vitest. Por ejemplo, `CP-HU01-03` está en `tests/hu-01-registrar-pedido.test.js` y `CP-HU11-07` en `tests/hu-11-gestionar-productos.test.js`. Los casos `INT-` están descritos en [Pruebas de interfaz diseñadas](#pruebas-de-interfaz-diseñadas-no-ejecutadas).
+Cada caso usa el mismo identificador en el informe y en Vitest. Por ejemplo, `CP-HU01-03` está en `tests/hu-01-registrar-pedido.test.js` y `CP-HU11-07` en `tests/hu-11-gestionar-productos.test.js`. Los casos `INT-`, retirados del informe, están descritos en [Pruebas de interfaz diseñadas](#pruebas-de-interfaz-diseñadas-no-ejecutadas).

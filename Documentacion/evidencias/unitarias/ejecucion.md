@@ -2,9 +2,9 @@
 
 | Campo | Valor |
 |---|---|
-| Fecha y hora | 2026-12-03 15:31:25 -0500 |
+| Fecha y hora | 2026-12-03 15:37:14 -0500 |
 | Rama | `pruebas-unitarias` |
-| Commit probado | `f3580b8` |
+| Commit probado | `788b76e` |
 | Código de la aplicación (`public/`) | Idéntico a `main` (`4ca2a77`) salvo los 7 módulos `*-rules.js` agregados, que la aplicación no importa |
 | Entorno | Local (contenedor Linux), sin navegador ni conexión a Firebase |
 | Node.js | v22.23.5 |
